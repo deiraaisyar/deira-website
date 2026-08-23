@@ -206,6 +206,15 @@ const ACHIEVEMENTS = [
 
 const EXPERIENCES = [
   {
+    when: 202608, category: "work",
+    date: "Aug 2026 – Present",
+    date_id: "Agu 2026 – Sekarang",
+    title: "AI Engineer Intern",
+    org: "GetCore.ID · Hybrid (Yogyakarta, Indonesia)",
+    desc: "Developed agentic AI chatbots using Retrieval-Augmented Generation (RAG) to ground responses in project-specific knowledge bases and deliver reliable, context-aware assistance. Built automated web-scraping workflows and delivered AI solutions across multiple projects, streamlining data collection and supporting diverse business requirements.",
+    desc_id: "Mengembangkan chatbot AI agentik menggunakan Retrieval-Augmented Generation (RAG) untuk mendasari respons pada basis pengetahuan spesifik proyek dan menghadirkan bantuan yang andal serta sadar konteks. Membangun workflow web scraping otomatis dan menghadirkan solusi AI di berbagai proyek, menyederhanakan pengumpulan data serta mendukung beragam kebutuhan bisnis.",
+  },
+  {
     when: 202601, category: "work",
     date: "Jan 2026 – Jul 2026",
     title: "Data Engineer Freelancer",
