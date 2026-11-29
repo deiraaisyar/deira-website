@@ -1,0 +1,27 @@
+---
+import ProjectShowcase from './ProjectShowcase.astro';
+import type { Project } from '../types/project';
+interface Props { project: Project; }
+const { project } = Astro.props;
+---
+<article class="project-card">
+  <button class="showcase-button" type="button" data-open-project={project.id} aria-label={'View ' + project.title + ' case study'}><ProjectShowcase variant={project.variant} title={project.title} thumb={project.thumb} /></button>
+  <div class="project-meta"><div><h3><button type="button" data-open-project={project.id}>{project.title}</button></h3><p>{project.category} · {project.date}</p></div><button class="project-plus" type="button" data-open-project={project.id} aria-label={'Open ' + project.title}>+</button></div>
+</article>
+<style>
+  .project-card { min-width: 0; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .project-card :global(.project-visual) { transition: box-shadow .35s ease, border-color .35s ease; }
+  .project-plus { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-card:hover, .project-card:focus-within { transform: translateY(-.5rem) scale(1.025); }
+    .project-card:hover :global(.project-visual), .project-card:focus-within :global(.project-visual) { box-shadow: 0 1.25rem 2.5rem #00000026; border-color: var(--color-text-secondary); }
+    .project-card:hover .project-plus { transform: rotate(90deg); }
+  }
+  .showcase-button { display: block; width: 100%; border: 0; padding: 0; background: none; text-align: left; border-radius: var(--radius); }
+  .project-meta { display: flex; align-items: start; justify-content: space-between; gap: .9rem; margin-top: 1.1rem; }
+  h3 { font-size: 1rem; }
+  h3 button { background: none; border: 0; text-align: left; font: inherit; padding: 0; }
+  h3 button:hover { text-decoration: underline; text-underline-offset: .3rem; }
+  .project-meta p { color: var(--color-text-secondary); font-size: .75rem; margin-top: .35rem; }
+  .project-plus { display: inline-flex; justify-content: center; align-items: center; flex-shrink: 0; width: 2rem; height: 2rem; background: none; border: 0; font-size: 1.4rem; font-weight: 400; }
+</style>

@@ -1,0 +1,64 @@
+---
+interface Props {
+  avatarSrc: string;
+  avatarAlt?: string;
+  photoSrc?: string;
+  photoAlt?: string;
+}
+const {
+  avatarSrc,
+  avatarAlt = 'Illustrated avatar of Deira',
+  photoSrc,
+  photoAlt = 'Portrait of Deira',
+} = Astro.props;
+---
+<div class="portrait">
+  <button
+    class="portrait-button"
+    type="button"
+    data-portrait-flip
+    data-photo-ready={String(Boolean(photoSrc))}
+    aria-pressed="false"
+    aria-label={photoSrc ? 'Flip to my real photo' : 'Flip to the photo placeholder'}
+  >
+    <span class="portrait-inner">
+      <span class="portrait-face portrait-front" data-portrait-front aria-hidden="false">
+        <img class="avatar-image" src={avatarSrc} alt={avatarAlt} width="1277" height="1232" fetchpriority="high" />
+        <span class="portrait-corner" aria-hidden="true">↻</span>
+      </span>
+      <span class="portrait-face portrait-back" data-portrait-back aria-hidden="true">
+        {photoSrc ? (
+          <img class="photo-image" src={photoSrc} alt={photoAlt} width="600" height="700" />
+        ) : (
+          <span class="photo-placeholder">
+            <span class="placeholder-initial" aria-hidden="true">d.</span>
+            <span class="placeholder-title">The person behind<br />the pixels.</span>
+            <span class="placeholder-note">Real photo coming soon.</span>
+          </span>
+        )}
+        <span class="portrait-corner" aria-hidden="true">↻</span>
+      </span>
+    </span>
+  </button>
+</div>
+<script>
+  import '../scripts/portraitFlip';
+</script>
+<style>
+  .portrait { width: 100%; max-width: 18rem; justify-self: center; min-width: 0; }
+  .portrait-button { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: none; border-radius: var(--radius); perspective: 1200px; text-align: center; }
+  .portrait-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 750ms cubic-bezier(.22, .7, .2, 1); }
+  .portrait-button[aria-pressed="true"] .portrait-inner { transform: rotateY(180deg); }
+  .portrait-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .portrait-front { transform: rotateY(0); }
+  .portrait-back { transform: rotateY(180deg); }
+  .avatar-image { width: 118%; max-width: none; height: 118%; object-fit: contain; transform: translateY(1.4rem); }
+  .photo-image { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+  .portrait-corner { position: absolute; bottom: 1rem; right: 1rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-bg); color: var(--color-text-primary); font-size: 1.15rem; }
+  .photo-placeholder { display: grid; justify-items: center; gap: .6rem; padding: 1.5rem; }
+  .placeholder-initial { font-size: 2.5rem; line-height: 1.1; font-weight: 700; letter-spacing: -.08em; color: var(--color-text-secondary); }
+  .placeholder-title { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+  .placeholder-note { font-size: .875rem; color: var(--color-text-secondary); }
+  @media (max-width: 767px) { .portrait { max-width: 14rem; } }
+  @media (prefers-reduced-motion: reduce) { .portrait-inner { transition: none; } }
+</style>

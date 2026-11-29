@@ -1,0 +1,13 @@
+---
+import type { Achievement } from '../types/experience';
+interface Props { achievement: Achievement; }
+const { achievement } = Astro.props;
+---
+<article class="achievement-item"><img class="invertible" src={'/assets/icons/' + (achievement.type === 'win' ? 'trophy.svg' : 'medal.svg')} width="20" height="20" alt="" /><div><h3>{achievement.title}</h3><p class="achievement-org">{achievement.org} · {achievement.badge}</p>{achievement.desc && <p class="achievement-description">{achievement.desc}</p>}</div></article>
+<style>
+  article { display: flex; gap: 1rem; padding-block: 1.25rem; border-bottom: 1px solid var(--color-bg-secondary); }
+  img { margin-top: .15rem; flex-shrink: 0; }
+  h3 { font-size: 1rem; }
+  .achievement-org { font-size: .75rem; color: var(--color-text-secondary); margin-top: .3rem; }
+  .achievement-description { font-size: .875rem; color: var(--color-text-secondary); margin-top: .6rem; max-width: 48rem; }
+</style>

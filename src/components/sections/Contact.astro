@@ -1,0 +1,35 @@
+---
+import ExpandableSection from '../ExpandableSection.astro';
+// The endpoint is carried over from the original website.
+const formEndpoint = 'https://formspree.io/f/meebgljj';
+const links = [
+  { label: 'Email', href: 'mailto:deiraaisyarefani@gmail.com', icon: 'envelope.svg' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/deiraaisyar', icon: 'linkedin-logo.svg' },
+  { label: 'GitHub', href: 'https://github.com/deiraaisyar', icon: 'github-logo.svg' },
+];
+---
+<section id="contact" class="section shell contact-section" aria-labelledby="contact-heading"><p class="eyebrow">Get in touch</p><div class="contact-heading"><div><h2 id="contact-heading">Have something in mind?<br /><span>Let's build it.</span></h2><p>Open to projects, collaborations, and new opportunities.</p></div><a class="email-link" href="mailto:deiraaisyarefani@gmail.com">deiraaisyarefani@gmail.com</a></div><div class="social-links">{links.map(link => <a href={link.href} target={link.label === 'Email' ? undefined : '_blank'} rel={link.label === 'Email' ? undefined : 'noopener noreferrer'}><img class="invertible" src={'/assets/icons/' + link.icon} alt="" width="17" height="17" />{link.label}</a>)}</div>
+  <ExpandableSection label="Prefer to leave a message?" meta="Contact form"><form id="contact-form" action={formEndpoint} method="POST"><div class="form-row"><label>Your name<input name="name" type="text" autocomplete="name" placeholder="Your name" required /></label><label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label></div><label>Subject<input name="subject" type="text" placeholder="Project inquiry, collaboration, or opportunity" /></label><label>Message<textarea name="message" rows="5" placeholder="Hi Deira, I’d love to discuss…" required></textarea></label><button class="button button-primary" type="submit">Send message</button><p id="form-status" role="status" aria-live="polite"></p></form></ExpandableSection>
+</section>
+<footer class="site-footer shell"><span>© {new Date().getFullYear()} Deira Aisya Refani</span><a href="#hero">Back to top</a></footer>
+<script>import '../../scripts/contact';</script>
+<style>
+  .contact-section { padding-top: var(--section-space); }
+  .contact-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .email-link { font-size: 1rem; text-decoration: underline; text-underline-offset: .3rem; overflow-wrap: anywhere; }
+  .contact-heading h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+  .contact-heading p:not(.eyebrow) { color: var(--color-text-secondary); margin-block: 1rem 1.5rem; }
+  .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; font-size: .875rem; color: var(--color-text-secondary); }
+  .social-links a { display: inline-flex; align-items: center; gap: .5rem; }
+  .social-links a:hover { text-decoration: underline; text-underline-offset: .3rem; }
+  form { display: grid; gap: 1rem; max-width: 45rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { display: grid; gap: .4rem; font-size: .8125rem; font-weight: 500; }
+  input, textarea { width: 100%; background: var(--color-bg-secondary); color: var(--color-text-primary); border: 1px solid var(--color-border); border-radius: .5rem; padding: .8rem 1rem; font-size: 1rem; font-weight: 400; }
+  textarea { resize: vertical; min-height: 9rem; }
+  form button { justify-self: start; }
+  #form-status { min-height: 1.5rem; font-size: .875rem; color: var(--color-text-secondary); }
+  .site-footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--color-border); padding-block: 1.5rem; color: var(--color-text-secondary); font-size: .75rem; }
+  .site-footer a:hover { color: var(--color-text-primary); }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } .site-footer { flex-direction: column; } }
+</style>

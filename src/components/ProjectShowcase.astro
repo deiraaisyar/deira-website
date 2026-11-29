@@ -1,0 +1,78 @@
+---
+interface Props { variant?: 'kenal' | 'umkm' | 'waste' | 'thumbnail' | 'image' | 'generic'; thumb?: string; title?: string; hero?: boolean; }
+const { variant = 'kenal', thumb, title = 'Project', hero = false } = Astro.props;
+---
+{variant === 'image' && thumb ? (
+  <div class="project-visual image-cover"><img src={thumb} alt={title + ' project screenshot'} loading="lazy" width="1200" height="675" /></div>
+) : variant === 'thumbnail' && thumb ? (
+  <div class="project-visual thumbnail-cover"><img src={thumb} alt={title + ' project screenshot'} loading="lazy" width="960" height="540" /></div>
+) : variant === 'generic' ? (
+  <div class="project-visual generic-cover"><span class="eyebrow">Project showcase</span><strong>{title}</strong><p>AI · Mobile Development</p></div>
+) : variant === 'umkm' ? (
+  <div class="project-visual contrast-cover">
+    <div class="cover-copy"><strong>A little AI.<br />A lot of help.</strong><p>Customer service for Indonesian SMEs.</p></div>
+    <div class="phone-mockup" aria-hidden="true"><div class="phone-notch"></div><div class="chat-header">UMKM Assistant</div><div class="chat-bubble sent">Can you check my order?</div><div class="chat-bubble">Sure! Send me your order number.</div><div class="chat-bubble sent">ORD-1024</div><div class="chat-bubble">Let me check your order status.</div></div>
+  </div>
+) : (
+  <div class:list={['project-visual', 'computer-cover', { 'hero-visual': hero }]}>
+    {!hero && <div class="cover-copy"><strong>{variant === 'waste' ? 'From pixels.' : 'Kenal-E.'}</strong><p>{variant === 'waste' ? 'A clearer picture of waste.' : 'Making sense of electronic waste.'}</p></div>}
+    <div class="browser-mockup" aria-hidden="true">
+      <div class="browser-bar"><span></span><span></span><span></span><small>{variant === 'waste' ? 'waste classifier' : 'kenal-e'}</small></div>
+      <div class="product-content"><div class="product-nav"><b>{variant === 'waste' ? 'Waste Classification.' : 'Kenal-E.'}</b><span>AI ASSISTANT</span></div><div class="product-title">{variant === 'waste' ? 'Identify waste types.' : 'Identify your e-waste.'}</div><div class="product-upload"><img src="/assets/icons/image-upload.svg" width="24" height="24" class="invertible" alt="" /><span>Add an image to get started</span></div><div class="product-categories">{(variant === 'waste' ? ['Recyclable', 'Electronic', 'Organic'] : ['Electronics', 'Accessories', 'Components']).map(category => <span>{category}</span>)}</div></div>
+    </div>
+    {hero && <div class="floating-note"><strong>27</strong><span>e-waste categories discovered</span></div>}
+  </div>
+)}
+<style>
+  .project-visual { width: 100%; aspect-ratio: 16 / 9; min-height: 0; padding: clamp(1.25rem, 3vw, 2.25rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius); border: 1px solid var(--color-border); background: var(--color-bg-secondary); color: var(--color-text-primary); }
+  .cover-copy { flex: 1 1 34%; min-width: 0; }
+  .cover-copy strong { display: block; font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.06em; }
+  .cover-copy p { font-size: .75rem; line-height: 1.7; margin-top: .75rem; color: var(--color-text-secondary); max-width: 9rem; }
+  .browser-mockup { width: 61%; flex-shrink: 0; background: var(--color-bg); border: 4px solid var(--color-text-primary); border-radius: .65rem; box-shadow: 0 14px 24px #0000000c; transform: rotate(-7deg); overflow: hidden; }
+  .browser-bar { display: flex; align-items: center; gap: 4px; padding: 8px; border-bottom: 1px solid var(--color-border); background: var(--color-bg-secondary); }
+  .browser-bar > span { width: 4px; height: 4px; background: var(--color-border); border-radius: 50%; }
+  .browser-bar small { margin-left: auto; font-size: .5rem; color: var(--color-text-secondary); }
+  .product-content { padding: 12px; }
+  .product-nav { display: flex; justify-content: space-between; gap: 7px; align-items: center; font-size: .625rem; margin-bottom: 15px; }
+  .product-nav b { font-weight: 700; letter-spacing: -.03em; }
+  .product-nav > span { font-size: .5rem; }
+  .product-title { font-size: .875rem; line-height: 1.4; font-weight: 700; letter-spacing: -.04em; margin-bottom: 12px; }
+  .product-upload { min-height: 5rem; border: 1px dashed var(--color-border); background: var(--color-bg-secondary); border-radius: .5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; padding: .6rem; }
+  .product-upload img { width: 18px; height: 18px; }
+  .product-upload span { font-size: .5625rem; color: var(--color-text-secondary); text-align: center; }
+  .product-categories { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 12px; }
+  .product-categories span { padding: 4px 6px; border-radius: 4px; background: var(--color-bg-secondary); font-size: .4375rem; color: var(--color-text-secondary); }
+  .hero-visual { min-height: 24rem; aspect-ratio: 1; border: none; padding: 2rem 1.25rem; }
+  .hero-visual .browser-mockup { width: 93%; margin-bottom: 2rem; transform: rotate(-5deg); border-width: 5px; }
+  .hero-visual .product-content { padding: 20px; }
+  .hero-visual .product-title { font-size: 1.15rem; }
+  .hero-visual .product-upload { min-height: 6.5rem; }
+  .floating-note { position: absolute; right: .8rem; bottom: .8rem; transform: rotate(6deg); padding: .8rem 1.25rem; border: 1px solid var(--color-border); background: var(--color-bg); border-radius: .7rem; box-shadow: 0 8px 24px #00000008; }
+  .floating-note strong { font-size: 2rem; font-weight: 700; line-height: 1.5; letter-spacing: -.06em; display: block; }
+  .floating-note span { font-size: .625rem; color: var(--color-text-secondary); }
+  .contrast-cover { background: var(--color-text-primary); color: var(--color-bg); }
+  .contrast-cover .cover-copy p { color: var(--color-bg); opacity: .75; }
+  .phone-mockup { background: var(--color-bg); color: var(--color-text-primary); border: 4px solid var(--color-text-primary); outline: 1px solid var(--color-border); border-radius: 1.3rem; width: 10rem; flex-shrink: 0; padding: .65rem; transform: rotate(8deg); box-shadow: 0 12px 22px #0000001a; }
+  .phone-notch { background: var(--color-text-primary); width: 2rem; height: .35rem; border-radius: 1rem; margin: 0 auto .7rem; }
+  .chat-header { font-size: .625rem; font-weight: 600; padding-bottom: .6rem; border-bottom: 1px solid var(--color-border); }
+  .chat-bubble { font-size: .5625rem; line-height: 1.5; background: var(--color-bg-secondary); border-radius: .45rem; padding: .5rem; margin-top: .5rem; }
+  .chat-bubble.sent { background: var(--color-text-primary); color: var(--color-bg); margin-left: .7rem; }
+  .thumbnail-cover { padding: 1rem; }
+  .thumbnail-cover > img { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: contain; filter: grayscale(1); border-radius: .5rem; }
+  .project-visual.image-cover { padding: 0; }
+  .image-cover > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .generic-cover { flex-direction: column; align-items: flex-start; justify-content: center; gap: .5rem; }
+  .generic-cover strong { font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.2; font-weight: 600; letter-spacing: -.05em; }
+  .generic-cover p { font-size: .875rem; color: var(--color-text-secondary); }
+  @media (max-width: 500px) {
+    .project-visual { padding: 1.25rem; }
+    .cover-copy strong { font-size: 1.5rem; }
+    .cover-copy p { font-size: .6875rem; }
+    .phone-mockup { width: 8.5rem; padding: .5rem; }
+    .product-title { font-size: .6875rem; }
+    .product-content { padding: 9px; }
+    .product-nav { font-size: .5rem; flex-wrap: wrap; margin-bottom: 10px; }
+    .product-nav > span { font-size: .375rem; }
+    .product-categories span { font-size: .375rem; }
+  }
+</style>

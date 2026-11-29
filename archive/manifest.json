@@ -1,0 +1,394 @@
+[
+  {
+    "path": "index.html",
+    "sha256": "5c89b5bb40afd795b1138101d4a3b9ff0936f71b87230b4eec76659e0b00dc48"
+  },
+  {
+    "path": "projects.html",
+    "sha256": "7259df565d3c678ca3540e4b1cd7b60f396306c7f229c680e6fdcc346dad2e7f"
+  },
+  {
+    "path": "experiences.html",
+    "sha256": "8e994a60afd3b51bb926a137d197966fb1193ca9c908d4cad093418f0803c8a5"
+  },
+  {
+    "path": "achievements.html",
+    "sha256": "13c2f15f810c703f750b82cbdcb7ad45abbbc974b1e9e3bf3b59391298361358"
+  },
+  {
+    "path": "js/search.js",
+    "sha256": "368cd2c3210bcb4d40b132a42101c91acb4376504125f0dd975767b4c5981a6a"
+  },
+  {
+    "path": "js/hero.js",
+    "sha256": "5a255ca20537917fab4109e505b9be07452859edb52c4d018886d28d09bfe77b"
+  },
+  {
+    "path": "js/subpage.js",
+    "sha256": "217ad5c9fd818c03c20d98dc9cb3283745a5804788a12af50f1602cc3d19cdac"
+  },
+  {
+    "path": "js/content.js",
+    "sha256": "9a1eb13f60b1bae6a391c31293772f8432968e963b587419440ab55fe1355840"
+  },
+  {
+    "path": "js/contact.js",
+    "sha256": "862ee144ffaa0915e1267392ac01e05f316ab09d881101f7e91af3f14a1cde9a"
+  },
+  {
+    "path": "js/main.js",
+    "sha256": "36c0a180dbfd2d1330a060f9efe697623a0755c8b0002f281ba7046b95177fd1"
+  },
+  {
+    "path": "js/translations.js",
+    "sha256": "a00555365f7f30ae4d14d9a0d6224ca03e61c6b0dd4fc8fb295deac46dae36d4"
+  },
+  {
+    "path": "js/navbar.js",
+    "sha256": "f579120249f386e2642b2579c1f71808ba3dea2fc7607990bc1cb5936341a6c6"
+  },
+  {
+    "path": "sections/hero.html",
+    "sha256": "2e5e6025e474e61862b9c0aadc07166c27ba8a2c101c4d075033cd4fa8ce1e11"
+  },
+  {
+    "path": "sections/techstack.html",
+    "sha256": "4fb59d2f08cb52fd4dbce642a9566284515f2427dd5ec7e78e7be3bc47bcdc96"
+  },
+  {
+    "path": "sections/achievements.html",
+    "sha256": "341f26a7d74e05e1edeb67b905d6f2d762054b192f32d831ca3e5f331912098c"
+  },
+  {
+    "path": "sections/projects.html",
+    "sha256": "de7c9d7750d17f5ee1b11cb5945173b3bd55dbfd6070d92d87aac1725247a920"
+  },
+  {
+    "path": "sections/experiences.html",
+    "sha256": "eb330a5c6c2eba990c11e0215054c77a9a8a13dd79fea77dc3ce558c15e73b6b"
+  },
+  {
+    "path": "sections/contact.html",
+    "sha256": "fc4c4497b67c48995cd638e25f5c8b36d370742abef12ec925062628f6665463"
+  },
+  {
+    "path": "styles/projects.css",
+    "sha256": "6696d06327409fb69f93de03169a7e4103a590e7e322dfc79d3c3b4647cf0c87"
+  },
+  {
+    "path": "styles/navbar.css",
+    "sha256": "48f3b8f59f178845b7669cb0745498331ce7846bf7debce58355cd7851fd33ee"
+  },
+  {
+    "path": "styles/experiences.css",
+    "sha256": "3cdf2a7917572cbeacd95bd57b0c511f6e4922d03a184291c7f455c959cea6e1"
+  },
+  {
+    "path": "styles/base.css",
+    "sha256": "8d606903678c5ef7c76f75909c126ab31e5a27bbd9b45774f84f55407a646821"
+  },
+  {
+    "path": "styles/search.css",
+    "sha256": "a781d56413b0efcae92c8baafe3c205cc73e62424fb3b2dd1733c648a91aa536"
+  },
+  {
+    "path": "styles/hero.css",
+    "sha256": "7d474a3c6f8aab7c996561c874220d558f6687a573cb911ae7821d52a36035dd"
+  },
+  {
+    "path": "styles/techstack.css",
+    "sha256": "d1413058baeb59fb443a9045414c383ce47781026cf87dcbc1568c3ab8dfd36a"
+  },
+  {
+    "path": "styles/contact.css",
+    "sha256": "cea68f56364e7613c7cad3122ea5e1f7e0f6c03ed3b62ca7c67aaa3f83c1fcca"
+  },
+  {
+    "path": "styles/achievements.css",
+    "sha256": "b9d68901944b6cf62694837c53fac46371ddbabcefcbcd1018a71fa533c2cc71"
+  },
+  {
+    "path": "assets/project_thumbnails/sfanet-hology.png",
+    "sha256": "152640590ecb38de8580d3cc0c5c09cc78015871866901997c753e2bf1e10e0a"
+  },
+  {
+    "path": "assets/project_thumbnails/csbot-ai.png",
+    "sha256": "99901575b412cfef3a9e63bd2be36f48553f6ce08238e027e09ab4671e8eac5c"
+  },
+  {
+    "path": "assets/project_thumbnails/tkdd-techfest.png",
+    "sha256": "022f642fb8b53d79946827768be4441d6413e20b2ec6c480d5b6d97a83566980"
+  },
+  {
+    "path": "assets/project_thumbnails/finpro-pkac.png",
+    "sha256": "a5af8c01203a5ca3186f060d1f59cfc1c28aad1028c3e287dd12ff1a53026f34"
+  },
+  {
+    "path": "assets/project_thumbnails/helmaware-sic.png",
+    "sha256": "bcbf96bb79b7bf0d23fd23e4c3ba1995acd9f5de08a2959fcb9a85fdd0364f28"
+  },
+  {
+    "path": "assets/project_thumbnails/recommender-sistech.png",
+    "sha256": "79ffff79a5db5805c68a0fdaee221e7687aede9d489794acaba24b9dee9c5de7"
+  },
+  {
+    "path": "assets/project_thumbnails/bisacare-compfest.png",
+    "sha256": "05b57e4ec8998355094972867925b24a7076b8339f38ede7045a76f8c4808dcc"
+  },
+  {
+    "path": "assets/images/pelatihan-dsai.jpeg",
+    "sha256": "e23490c98b5e5aeaf37c862cbfd4a15716a7b4de8fb47438afec83370e4c7f78"
+  },
+  {
+    "path": "assets/images/bemmipa.jpeg",
+    "sha256": "dd3c0b71330f28c677408ef22fc66b53032158324c88b74c1e8ee09a5bac6a61"
+  },
+  {
+    "path": "assets/images/cimsathon-group.jpeg",
+    "sha256": "f5050189ef3258c40acb21b47dbcb64419e58a082f128f1627a5bf505db9e882"
+  },
+  {
+    "path": "assets/images/hology-group.jpeg",
+    "sha256": "a62a8e3a64b63816e8e5b74a939bd2d969cd8d67c505ce770ba60c0175b1bea4"
+  },
+  {
+    "path": "assets/images/sic-group.jpeg",
+    "sha256": "4cf847da38990cba4f61d2852108ba031ecf375f5f177a23e198164e772b3397"
+  },
+  {
+    "path": "assets/images/pelatihan-komatik.jpeg",
+    "sha256": "a11fc495ea061921eb4750b1aeb57a8742909b836c1f8a3c2c91ab8f173bb6b9"
+  },
+  {
+    "path": "assets/images/compfest-group.jpeg",
+    "sha256": "4b3ee448f4e82b0db9c8ae73994d6be84b2655483453074b7f777f29dfcd9f38"
+  },
+  {
+    "path": "assets/images/techfest-sendiri.jpeg",
+    "sha256": "4d2e1ea12486b7009b4039c2f6a5f5d119a7276859592a17b99943eb935ed12a"
+  },
+  {
+    "path": "assets/tool-logos/React.svg",
+    "sha256": "5825b649c8c04dec13ecf01d0182401bd0ec71789d2fa06224866d882cd1515f"
+  },
+  {
+    "path": "assets/tool-logos/python.svg",
+    "sha256": "94c411b22eebda93241eeb1f752e3a94d12fe504099681064fe11782189e90f3"
+  },
+  {
+    "path": "assets/tool-logos/typescript.svg",
+    "sha256": "139ae451b37a00251fe24358191699efa665f63f1c8369cb9dad833159e159e2"
+  },
+  {
+    "path": "assets/tool-logos/Apache Airflow.svg",
+    "sha256": "0c83b226d54e77eda3336a4a7138a8ba61d82b5a8fee2bc026c135a239ec1814"
+  },
+  {
+    "path": "assets/tool-logos/Azure.svg",
+    "sha256": "7923db83e3f9755bd412241a683fa996fb7a9d0259b5084de449e6be92f7ca20"
+  },
+  {
+    "path": "assets/tool-logos/MySQL.svg",
+    "sha256": "cdb91ed6eee37f512b9ad45a37f5cb007974fe96d411424eb5b327238a543376"
+  },
+  {
+    "path": "assets/tool-logos/yolo.svg",
+    "sha256": "8730cb6fd891dc2d9ed02f43ce9b98281608b8a621301f9f48a7aa5fab2681bc"
+  },
+  {
+    "path": "assets/tool-logos/PostgresSQL.svg",
+    "sha256": "f220a436258ed014c512ba4f9c0de6b9e5c2c4b55331a0a29f8c7a1a12c36443"
+  },
+  {
+    "path": "assets/tool-logos/Node.js.svg",
+    "sha256": "597b870ecbd5278fda4a2c86e1e1504bab2ada3dfda39479dee72fa42c3ae9b0"
+  },
+  {
+    "path": "assets/tool-logos/css.svg",
+    "sha256": "8bb4d2b9aa66eb5089feb17ac04e2551d4dc24fba6338a44215ac1f8676885ce"
+  },
+  {
+    "path": "assets/tool-logos/html.svg",
+    "sha256": "ed8b74df7ec0623b8b54f8d0433d33fb6dff6ea35061b98ee50e6c0be211b66d"
+  },
+  {
+    "path": "assets/tool-logos/javascript.svg",
+    "sha256": "9a935d7337be064b40842c213d6bf3d96b2809c32563e858d60b98bb71e347bd"
+  },
+  {
+    "path": "assets/tool-logos/FastAPI.svg",
+    "sha256": "7ef41f6a363b00ff595e6d0b933c025c92cbfae29dc1df24b2f6eb8b476ee486"
+  },
+  {
+    "path": "assets/tool-logos/Git.svg",
+    "sha256": "717a57ea97bf7e86de721dab3e68afac66332a10676d5c9abce4ae6a5a9c9983"
+  },
+  {
+    "path": "assets/tool-logos/Android.svg",
+    "sha256": "d6c8aa6c2b94c90ff02c1b7e89f9cf863d54db59b459b8b287c19bfb8e664c41"
+  },
+  {
+    "path": "assets/tool-logos/Firebase.svg",
+    "sha256": "88633887e7ce34dc6b46a0b0f7aa17e48f8951c229df406bce63cbaa7f457e52"
+  },
+  {
+    "path": "assets/tool-logos/Postman.svg",
+    "sha256": "0b366c7a023328b0d95e8c90d9050519b8c31d206f8b34db17742488f72efccb"
+  },
+  {
+    "path": "assets/tool-logos/OpenCV.svg",
+    "sha256": "a7adfae29bdb714195ea9b31b4f6f3ff7cf21fb448ab244f6110987280bd7b7e"
+  },
+  {
+    "path": "assets/tool-logos/Canva.svg",
+    "sha256": "56cd98419761b907cc959d3dae1c5dc74bbb47ec66071ae2ea4aeede0df3d916"
+  },
+  {
+    "path": "assets/tool-logos/Selenium.svg",
+    "sha256": "aa2338673c2880af0489b216512dc14a63a2b1dff4f65ebde0f4c3f61beda693"
+  },
+  {
+    "path": "assets/tool-logos/Tailwind CSS.svg",
+    "sha256": "f8cec54589553807eb603bcaf4e056aa090196211698b056542e3cc62a2f3448"
+  },
+  {
+    "path": "assets/tool-logos/Streamlit.svg",
+    "sha256": "e6d3baa8583e9c812b228f4f507d8f386898d05a65ef787fe34b54435a6f4cea"
+  },
+  {
+    "path": "assets/tool-logos/qdrant.svg",
+    "sha256": "1642d28e5c93229b5f0d13546a4275e6120a8a6be159ac2ebaaf2f1a8feddaca"
+  },
+  {
+    "path": "assets/tool-logos/Figma.svg",
+    "sha256": "d37c2bf1a1d4f10aeffb224e44da672cb8b9510f6e5a2e24b61758262995805e"
+  },
+  {
+    "path": "assets/tool-logos/Flask.svg",
+    "sha256": "7a27bb8cb739a080c285066c16c75828bc2eca4d76fa06eff76d556e0274a9d7"
+  },
+  {
+    "path": "assets/tool-logos/Google Cloud.svg",
+    "sha256": "1615b3e53228faa14378f1abb2b78e5f6c3f0ec562bc37db3efde885714e6c2f"
+  },
+  {
+    "path": "assets/tool-logos/Pandas.svg",
+    "sha256": "5b74e3a618127a8abb1c747cbabd2140a26a3336ddbdfe0214ac16d548ef3501"
+  },
+  {
+    "path": "assets/tool-logos/supabase.svg",
+    "sha256": "8766b75def8c2be7572165cda48fdf1d4c308e1b17a0bac9f6c43e1b8d6dc181"
+  },
+  {
+    "path": "assets/tool-logos/Java.svg",
+    "sha256": "7582e518a9c02425f97155e5a3bd39d1a3a7d421b78caf9c8df7443dad3edc5d"
+  },
+  {
+    "path": "assets/tool-logos/scikit-learn.svg",
+    "sha256": "d60362a1c43c5571876ebaab923f7783f6f7d3bd64bd78cca765a451dc5e92e2"
+  },
+  {
+    "path": "assets/tool-logos/chromadb.svg",
+    "sha256": "dcbd0b1c44052cf5caaa3db9182bd7e8e70afeb7f82709b329371f4beff99cf6"
+  },
+  {
+    "path": "assets/tool-logos/PyTorch.svg",
+    "sha256": "7fb9c244f59aa3261ed17d6166ef50d0f07e6e5bc4e5211ca53b6e4837e09e75"
+  },
+  {
+    "path": "assets/tool-logos/Vite.js.svg",
+    "sha256": "f84e50febcb3a2a81399c9a1ae76d96dc235428202f91610b6f36bfb5b62051a"
+  },
+  {
+    "path": "assets/tool-logos/Express.svg",
+    "sha256": "27ec7e3d21d59102c046a96277877abf78aa9d7ad244277345d9c395486d42d4"
+  },
+  {
+    "path": "assets/tool-logos/langchain.svg",
+    "sha256": "06de1d39e287c9542cf463624ab5a1ef934095fea6c70b245711390862dbe3f0"
+  },
+  {
+    "path": "assets/tool-logos/Linux.svg",
+    "sha256": "cf50ae4a263c6142963fad3561f7cb0311d0d41cc6189eadfb34f81a8a36acb0"
+  },
+  {
+    "path": "assets/tool-logos/c++.svg",
+    "sha256": "7a16311bf5df3b6ec7e4f307d8a2ea339fbf8f03b68590a5372e4de72fc587c6"
+  },
+  {
+    "path": "assets/tool-logos/MongoDB.svg",
+    "sha256": "d9f2bf7041264f4747e9969fb82ede0199c0ac97dfa8632aa0687d702ec05f7b"
+  },
+  {
+    "path": "assets/tool-logos/Redis.svg",
+    "sha256": "4707378b190878f36f7e6e1c01fa3ee7e7884c76101809d191dddd943a2e6bdb"
+  },
+  {
+    "path": "assets/tool-logos/huggingface.svg",
+    "sha256": "942cad1ccda905ac5a659dfd2d78b344fccfb84a8a3ac3721e08f488205638a0"
+  },
+  {
+    "path": "assets/tool-logos/Docker.svg",
+    "sha256": "3fd830ea69431ed7a0b8d068cd5b34ad3f00a1a78195d50f13ff56713f2462e1"
+  },
+  {
+    "path": "assets/tool-logos/tableau.svg",
+    "sha256": "edee29600ce888d332a575f578a2f57dd05842d8728e5813c90a704cf2d03431"
+  },
+  {
+    "path": "assets/tool-logos/NumPy.svg",
+    "sha256": "80c227184c4f318d9a4a0f65236a0e58bca7a8a28380a383685740c9c938a7d6"
+  },
+  {
+    "path": "assets/tool-logos/TensorFlow.svg",
+    "sha256": "44f2bb3db305bc30f50ec0578f7a4a840c82c3544d36e436ab7d8afee3937b71"
+  },
+  {
+    "path": "assets/icons/trophy.svg",
+    "sha256": "d65ee44bebe9a83211f2ce2f6aa5b9cc668714af5b07ddfbf787261e70a5ce63"
+  },
+  {
+    "path": "assets/icons/github-logo.svg",
+    "sha256": "d5f05a55df2e6ab714a9de8ac77e1e887aa08248c26b343a85f6eee0dd08f45e"
+  },
+  {
+    "path": "assets/icons/envelope.svg",
+    "sha256": "640567f248830d0e591f0a46af9637a6833fd1df57e0d9c93e38737e9432994a"
+  },
+  {
+    "path": "assets/icons/arrow-circle-left.svg",
+    "sha256": "169666787ae529af1705d41f9ccc8b7871594bac10ca367e4e7473dce5125c12"
+  },
+  {
+    "path": "assets/icons/day-mode.svg",
+    "sha256": "f3243b046cbae7273391e03b35f4915dfc1158ccd79392fb984ceb9402b94d85"
+  },
+  {
+    "path": "assets/icons/map-pin.svg",
+    "sha256": "3fb19e8f489ed2b6a9fd36a51ab9327f860934c45f3897286e9e04abb1f6111b"
+  },
+  {
+    "path": "assets/icons/medal.svg",
+    "sha256": "2ba4c027936188f66b7a1d85f94558bafe17707677b59d5e21f8f471bf4a56ad"
+  },
+  {
+    "path": "assets/icons/arrow-right.svg",
+    "sha256": "fcfe8ba68428aa74be4cb03e94e878e80ce67e0d85719b522b6d6fce1aafcf93"
+  },
+  {
+    "path": "assets/icons/search.svg",
+    "sha256": "ca68fbdd9efce5f8e24f8bcbacadbb0ad790f8bf459635dad472fdeee7edb200"
+  },
+  {
+    "path": "assets/icons/linkedin-logo.svg",
+    "sha256": "52da91e08191e1cc528467231321e4569d981e4d77dea9c99ccf1b96f03e8061"
+  },
+  {
+    "path": "assets/icons/arrow-circle-right.svg",
+    "sha256": "b15a3be3d96d906670b715691d637e0589af75e2f46597b5761dff5379ee1159"
+  },
+  {
+    "path": "assets/icons/night-mode.svg",
+    "sha256": "869bf730ad896f2660e2988bf8e46b2e39d6e244bd1f985c564105576e66261d"
+  }
+]

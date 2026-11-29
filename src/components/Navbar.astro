@@ -1,0 +1,43 @@
+<header class="site-header">
+  <nav class="nav-inner shell" aria-label="Main navigation">
+    <a class="brand" href="#hero" aria-label="DA, back to top">DA</a>
+    <div class="nav-links" id="navigation-links">
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#experiences" data-nav="experiences">Experience</a>
+      <a href="#achievements" data-nav="achievements">Achievements</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </div>
+    <div class="nav-tools">
+      <span class="nav-edition">Portfolio / 2026</span>
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><img class="theme-moon invertible" src="/assets/icons/night-mode.svg" alt="" width="18" height="18" /><img class="theme-sun invertible" src="/assets/icons/day-mode.svg" alt="" width="18" height="18" /></button>
+      <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="navigation-links" aria-expanded="false"><img class="invertible" src="/assets/icons/menu.svg" alt="" width="18" height="18" /></button>
+    </div>
+  </nav>
+</header>
+<script>
+  import '../scripts/navigation';
+  import '../scripts/darkMode';
+</script>
+<style>
+  header { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--color-bg) 88%, transparent); border-bottom: 1px solid var(--color-bg-secondary); backdrop-filter: blur(18px); }
+  nav { width: min(var(--content-width), 100% - clamp(2rem, 8vw, 8rem)); margin-inline: auto; min-height: 5.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; position: relative; }
+  .brand { font-weight: 800; font-size: 1.75rem; letter-spacing: -.08em; }
+  .nav-links { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2rem); }
+  .nav-links a { font-size: .875rem; color: var(--color-text-secondary); padding-block: .6rem; }
+  .nav-links a:hover, .nav-links a[aria-current] { color: var(--color-text-primary); }
+  .nav-links a[aria-current] { text-decoration: underline; text-underline-offset: .45rem; }
+  .nav-tools { display: flex; align-items: center; gap: .8rem; }
+  .nav-edition { font-size: .75rem; color: var(--color-text-secondary); }
+  .menu-toggle { display: none; }
+  .theme-sun { display: none; }
+  :global(.dark) .theme-sun { display: block; }
+  :global(.dark) .theme-moon { display: none; }
+  @media (max-width: 767px) {
+    nav { min-height: 4.5rem; }
+    .menu-toggle { display: inline-flex; }
+    .nav-edition { display: none; }
+    .nav-links { display: none; }
+    .nav-links.is-open { display: flex; position: absolute; top: calc(100% - 1px); inset-inline: -1rem; padding: 1rem; flex-direction: column; align-items: stretch; gap: .25rem; border: 1px solid var(--color-border); border-radius: 0 0 .8rem .8rem; background: var(--color-bg); box-shadow: 0 15px 25px #0000000a; }
+    .nav-links a { padding: .65rem 1rem; }
+  }
+</style>

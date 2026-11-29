@@ -1,0 +1,29 @@
+---
+import PortraitFlip from '../PortraitFlip.astro';
+// Add the real photo under public/assets/images/, then set its URL here.
+const portraitPhoto: string | undefined = undefined;
+// Edit the introduction and social links here.
+const socialLinks = [
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/deiraaisyar', icon: 'linkedin-logo.svg' },
+  { label: 'GitHub', href: 'https://github.com/deiraaisyar', icon: 'github-logo.svg' },
+];
+---
+<section id="hero" class="hero shell">
+  <div class="hero-copy">
+    <h1>Hi, I'm Deira.<br /><span>I build with<br class="hero-break" /> data &amp; AI.</span></h1>
+    <p class="hero-description">Turning complex data into useful systems. Explore my work in AI, machine learning, and data engineering.</p>
+    <div class="action-row"><a class="button button-primary" href="#projects">Explore projects</a><a class="button" href="#contact">Let's talk</a></div>
+    <div class="social-links">{socialLinks.map(link => <a href={link.href} target="_blank" rel="noopener noreferrer"><img class="invertible" src={'/assets/icons/' + link.icon} width="16" height="16" alt="" />{link.label}</a>)}</div>
+  </div>
+  <PortraitFlip avatarSrc="/assets/images/deira-avatar.svg" photoSrc={portraitPhoto} />
+</section>
+<style>
+  .hero { display: grid; grid-template-columns: 1.16fr .84fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(3.5rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem); }
+  h1 { font-size: clamp(2.25rem, 4vw, 3.75rem); line-height: 1.15; font-weight: 700; letter-spacing: -.04em; }
+  h1 span { color: var(--color-text-secondary); }
+  .hero-description { max-width: 28rem; color: var(--color-text-secondary); margin-block: 1.5rem 1.75rem; }
+  .social-links { display: flex; gap: 1.25rem; margin-top: 1.5rem; }
+  .social-links a { display: flex; align-items: center; gap: .5rem; color: var(--color-text-secondary); font-size: .8125rem; }
+  .social-links a:hover { color: var(--color-text-primary); }
+  @media (max-width: 767px) { .hero { grid-template-columns: 1fr; padding-top: 3rem; } h1 { font-size: clamp(2.25rem, 8vw, 3.25rem); } }
+</style>

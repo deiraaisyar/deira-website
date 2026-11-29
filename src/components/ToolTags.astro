@@ -1,0 +1,11 @@
+---
+import { toolLogo } from '../data/toolLogos';
+interface Props { tools: string[]; logos?: boolean; }
+const { tools, logos = true } = Astro.props;
+---
+<div class="tool-tags">{tools.map(tool => { const logo = logos ? toolLogo(tool) : undefined; return <span class="tool-tag">{logo && <img src={logo} width="14" height="14" alt="" loading="lazy" />}{tool}</span>; })}</div>
+<style>
+  .tool-tags { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .tool-tag { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .65rem; border: 1px solid var(--color-border); border-radius: .4rem; color: var(--color-text-secondary); font-size: .75rem; }
+  .tool-tag img { width: .875rem; height: .875rem; object-fit: contain; flex-shrink: 0; }
+</style>
