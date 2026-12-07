@@ -1,29 +1,59 @@
 ---
 import PortraitFlip from '../PortraitFlip.astro';
-// Add the real photo under public/assets/images/, then set its URL here.
-const portraitPhoto: string | undefined = undefined;
-// Edit the introduction and social links here.
-const socialLinks = [
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/deiraaisyar', icon: 'linkedin-logo.svg' },
-  { label: 'GitHub', href: 'https://github.com/deiraaisyar', icon: 'github-logo.svg' },
-];
+import SocialLinks from '../SocialLinks.astro';
+import Highlighted from '../Highlighted.astro';
+import { profile } from '../../data/profile';
+
+const name = profile.name;
 ---
 <section id="hero" class="hero shell">
-  <div class="hero-copy">
-    <h1>Hi, I'm Deira.<br /><span>I build with<br class="hero-break" /> data &amp; AI.</span></h1>
-    <p class="hero-description">Turning complex data into useful systems. Explore my work in AI, machine learning, and data engineering.</p>
-    <div class="action-row"><a class="button button-primary" href="#projects">Explore projects</a><a class="button" href="#contact">Let's talk</a></div>
-    <div class="social-links">{socialLinks.map(link => <a href={link.href} target="_blank" rel="noopener noreferrer"><img class="invertible" src={'/assets/icons/' + link.icon} width="16" height="16" alt="" />{link.label}</a>)}</div>
+  <figure class="polaroid paper-card tape">
+    <PortraitFlip avatarSrc={profile.avatar} photoSrc={profile.photo} />
+    <figcaption>{name}</figcaption>
+  </figure>
+  <div class="copy">
+    <h1 data-handwriting>hello! <button class="name" id="say-name" type="button" data-say={name} data-audio={profile.nameAudio} title="Hear my name">{name}</button> here</h1>
+    <div class="role">
+      <p>{profile.role}</p>
+      <button id="replay-writing" type="button" aria-label="Replay handwriting and pencil sound" title="Replay">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500" /></svg>
+      </button>
+      <button id="mute-sound" type="button" aria-label="Mute sounds" aria-pressed="false" title="Sound on / off">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" /><path class="waves" d="M16.500 9a4 4 0 0 1 0 6" /><path class="cross" d="m16 9.500 5 5m0-5-5 5" /></svg>
+      </button>
+    </div>
+    {profile.intro.map(line => <p class="intro"><Highlighted text={line} /></p>)}
+    <p class="intro">
+      <Highlighted text={profile.photography.text} />
+      <a class="book" href="#contact">{profile.photography.link}</a>
+    </p>
+    <SocialLinks />
   </div>
-  <PortraitFlip avatarSrc="/assets/images/deira-avatar.svg" photoSrc={portraitPhoto} />
 </section>
+<script>
+  import '../../scripts/handwriting';
+  import '../../scripts/sayName';
+</script>
 <style>
-  .hero { display: grid; grid-template-columns: 1.16fr .84fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(3.5rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem); }
-  h1 { font-size: clamp(2.25rem, 4vw, 3.75rem); line-height: 1.15; font-weight: 700; letter-spacing: -.04em; }
-  h1 span { color: var(--color-text-secondary); }
-  .hero-description { max-width: 28rem; color: var(--color-text-secondary); margin-block: 1.5rem 1.75rem; }
-  .social-links { display: flex; gap: 1.25rem; margin-top: 1.5rem; }
-  .social-links a { display: flex; align-items: center; gap: .5rem; color: var(--color-text-secondary); font-size: .8125rem; }
-  .social-links a:hover { color: var(--color-text-primary); }
-  @media (max-width: 767px) { .hero { grid-template-columns: 1fr; padding-top: 3rem; } h1 { font-size: clamp(2.25rem, 8vw, 3.25rem); } }
+  .hero { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 2rem; align-items: start; max-width: 42rem; padding-block: 3rem var(--section-space); }
+  .polaroid { margin: 2.5rem 0 0; padding: .4rem .4rem .1rem; border-radius: .2rem; rotate: 2deg; }
+  figcaption { font-family: var(--font-hand); font-size: .7rem; text-align: center; color: var(--color-text-secondary); }
+  h1 { font-size: clamp(1.5rem, 5vw, 1.875rem); line-height: 1.7; width: fit-content; max-width: 100%; animation: write 1.2s steps(14) both; }
+  /* Blue ink over a yellow highlighter stroke. */
+  .name { padding: 0; border: 0; font: inherit; line-height: inherit; transition: rotate .2s, scale .2s; color: #1d5bd8; background: linear-gradient(transparent 45%, #fde04780 45% 88%, transparent 88%); }
+  :global(.dark) .name { color: #8ab4ff; background-image: linear-gradient(transparent 45%, #facc1540 45% 88%, transparent 88%); }
+  .name:hover { rotate: -2deg; scale: 1.06; }
+  .name:active { scale: .96; }
+  @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  .role { display: flex; align-items: center; gap: .5rem; font-family: var(--font-hand); font-size: .875rem; color: var(--color-text-secondary); margin-bottom: 1rem; }
+  .role button { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: .25rem; background: none; color: var(--color-text-muted); }
+  .role button:hover { color: var(--color-text-primary); }
+  .role svg { width: .9rem; height: .9rem; }
+  .cross, [aria-pressed='true'] .waves { display: none; }
+  [aria-pressed='true'] .cross { display: inline; }
+  .intro { font-family: var(--font-mono); font-size: .8125rem; line-height: 1.7; color: var(--color-text-secondary); margin-bottom: .75rem; }
+  .book { white-space: nowrap; font-family: var(--font-hand); color: var(--color-accent); }
+  .book:hover { text-decoration: underline wavy 1px; text-underline-offset: .35rem; }
+  .copy :global(.social-links) { margin-top: 1.5rem; }
+  @media (max-width: 600px) { .hero { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 1.5rem; } .polaroid { width: 9rem; justify-self: center; } }
 </style>

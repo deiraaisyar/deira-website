@@ -7,13 +7,13 @@ import '../styles/global.css';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Deira Aisya Refani — building useful systems with AI, machine learning, and data engineering. Explore projects, experience, and achievements." />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#fdfbf7" />
     <meta name="generator" content={Astro.generator} />
     <title>Deira Aisya Refani — AI &amp; Data</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&display=swap" rel="stylesheet" />
     <script is:inline>
       try {
         const stored = localStorage.getItem('deira-revamp-theme');
@@ -22,6 +22,16 @@ import '../styles/global.css';
       } catch {
         document.documentElement.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches);
       }
+    </script>
+    <script is:inline>
+      // Opening sketch: once per session, never for visitors who prefer reduced motion or follow a #link.
+      try {
+        if (!sessionStorage.getItem('deira-intro-seen') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('is-loading');
+          // Safety net: never leave the page covered if the intro script fails to load.
+          setTimeout(() => document.documentElement.classList.remove('is-loading'), 6000);
+        }
+      } catch { /* No storage: skip the intro. */ }
     </script>
   </head>
   <body><a class="skip-link" href="#main">Skip to content</a><slot /></body>

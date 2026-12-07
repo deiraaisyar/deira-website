@@ -1,0 +1,25 @@
+---
+// A section drawn as one large grainy paper card. Every section shares the shape; `tone` sets its colour.
+// The tones are neighbouring warm shades of equal lightness, so any order of cards matches.
+interface Props { tone: 'oat' | 'butter' | 'apricot' | 'blush'; id?: string; labelledby: string;
+  /** Less side padding, for sections that need the room. */
+  wide?: boolean; }
+const { tone, id, labelledby, wide } = Astro.props;
+---
+<section id={id} class="shell" aria-labelledby={labelledby}>
+  <div class:list={['card', tone, { wide }]}><slot /></div>
+</section>
+<style>
+  section { padding-block: 1.25rem; }
+  .card { overflow: clip; padding: clamp(1.25rem, 5vw, 3.25rem); border: 1px solid var(--color-border); border-radius: 2rem; box-shadow: var(--shadow); background-color: var(--card); background-image: radial-gradient(var(--grain) .6px, transparent .8px), radial-gradient(circle at 95% 0%, var(--glow), transparent 45%), radial-gradient(circle at 0% 100%, var(--glow), transparent 45%); background-size: 4px 4px, 100% 100%, 100% 100%; --grain: #5c4a2a24; }
+  .wide { padding-inline: clamp(1rem, 2.5vw, 1.5rem); }
+  .oat { --card: #f1ece1; --glow: #bfa77a26; }
+  .butter { --card: #f5eed9; --glow: #e5b84a26; }
+  .apricot { --card: #f6e9db; --glow: #e8955026; }
+  .blush { --card: #f5e6e0; --glow: #d9776426; }
+  :global(.dark) .card { --grain: #ffffff14; }
+  :global(.dark) .oat { --card: #232220; }
+  :global(.dark) .butter { --card: #26231c; }
+  :global(.dark) .apricot { --card: #28221d; }
+  :global(.dark) .blush { --card: #282120; }
+</style>

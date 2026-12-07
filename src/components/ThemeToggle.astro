@@ -1,0 +1,15 @@
+<!-- Sun / moon switch; behaviour lives in src/scripts/darkMode.ts -->
+<button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <span class="knob" aria-hidden="true"></span>
+  <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19" /></svg>
+  <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500Z" /></svg>
+</button>
+<style>
+  button { position: relative; display: inline-flex; align-items: center; justify-content: space-between; width: 3.75rem; height: 1.9rem; flex-shrink: 0; padding: 0 .45rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-bg-secondary); }
+  .knob { position: absolute; left: .2rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--color-surface); box-shadow: 0 1px 4px #0003; transition: translate .25s ease; }
+  :global(.dark) .knob { translate: 1.85rem 0; background: var(--color-border); }
+  svg { position: relative; width: .85rem; height: .85rem; color: var(--color-text-muted); }
+  .sun { color: #f59e0b; }
+  :global(.dark) .sun { color: var(--color-text-muted); }
+  :global(.dark) .moon { color: #c7d2fe; }
+</style>

@@ -11,7 +11,7 @@ export default {
         muted: 'var(--color-text-muted)',
         accent: 'var(--color-accent)',
       },
-      fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+      fontFamily: { sans: ['var(--font-sans)'] },
     },
   },
 };

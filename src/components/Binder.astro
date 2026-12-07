@@ -1,0 +1,50 @@
+---
+// Organisation roles as a ring-bound book: newest on page one, older roles on the pages behind.
+// Drag a page, click it, or use a folded corner to turn. Behaviour lives in src/scripts/book.ts
+import LedgerRow from './LedgerRow.astro';
+import type { Experience } from '../types/experience';
+interface Props { items: Experience[]; perPage?: number; }
+const { items, perPage = 3 } = Astro.props;
+const pages = Array.from({ length: Math.ceil(items.length / perPage) }, (_, i) => items.slice(i * perPage, (i + 1) * perPage));
+---
+<div class="book" data-book>
+  <div class="spread">
+    <div class="rings" aria-hidden="true">{Array.from({ length: 6 }, () => <i></i>)}</div>
+    <div class="pages">
+      {pages.map((page, i) => (
+        <div class="page paper-card" data-page style={`z-index:${pages.length - i}`} inert={i > 0}>
+          <p class="page-title">{i === 0 ? 'lately…' : 'earlier chapters'}</p>
+          {page.map(item => <LedgerRow title={item.title} subtitle={item.org} meta={item.date} highlight={item.highlight}>{item.desc}</LedgerRow>)}
+        </div>
+      ))}
+    </div>
+    {pages.length > 1 && (
+      <Fragment>
+        <button class="corner previous" type="button" data-page-turn="-1" aria-label="Previous page" hidden></button>
+        <button class="corner next" type="button" data-page-turn="1" aria-label="Next page, older roles"></button>
+      </Fragment>
+    )}
+  </div>
+</div>
+<script>import '../scripts/book';</script>
+<style>
+  /* Vertical swipes still scroll the page; horizontal ones turn the book. */
+  .spread { position: relative; cursor: grab; touch-action: pan-y; user-select: none; }
+  .spread:global(.is-dragging), .spread:global(.is-dragging *) { cursor: grabbing; }
+  /* All pages share one grid cell, so the book is as tall as its longest page. */
+  .pages { display: grid; perspective: 2200px; }
+  .page { grid-area: 1 / 1; min-width: 0; padding: .75rem 1.25rem .75rem 3rem; border-radius: .5rem 1.25rem 1.25rem .5rem; box-shadow: 3px 3px 0 -1px var(--color-bg-secondary), 3px 3px 0 var(--color-border), var(--shadow); transform-origin: left center; backface-visibility: hidden; transition: transform .8s cubic-bezier(.45, .05, .25, 1), filter .8s, visibility 0s; }
+  /* A turned page swings over the binding and is hidden once it has gone past. */
+  .page:global(.is-turned) { transform: rotateY(-115deg); filter: brightness(.85); visibility: hidden; transition: transform .8s cubic-bezier(.45, .05, .25, 1), filter .8s, visibility 0s .8s; }
+  .page-title { font-family: var(--font-hand); font-size: .8rem; color: var(--color-text-secondary); padding-top: .25rem; }
+  .rings { position: absolute; z-index: 20; top: 1.25rem; bottom: 1.25rem; left: -.6rem; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+  /* Each ring loops from a punched hole over the page edge. */
+  i { position: relative; width: 2rem; height: .8rem; }
+  i::before { content: ''; position: absolute; right: -.25rem; top: 0; width: .8rem; height: .8rem; border-radius: 50%; background: var(--color-bg-secondary); box-shadow: inset 0 1px 3px #0006; }
+  i::after { content: ''; position: absolute; left: 0; right: .15rem; top: .18rem; height: .44rem; border-radius: 999px; background: linear-gradient(#f3f4f6, #8b8f98); box-shadow: 0 1px 2px #0004; }
+  /* Dog-eared corners: a hint that the pages turn. */
+  .corner { position: absolute; bottom: 0; z-index: 20; width: 2.25rem; height: 2.25rem; padding: 0; border: 0; transition: width .2s, height .2s; }
+  .corner:hover, .corner:focus-visible { width: 3rem; height: 3rem; }
+  .next { right: 0; border-radius: .75rem 0 1.25rem 0; background: linear-gradient(135deg, var(--color-border) 0%, var(--color-surface) 49%, #0002 50%, transparent 58%), linear-gradient(135deg, transparent 50%, var(--color-bg-secondary) 50%); }
+  .previous { left: 0; border-radius: 0 .75rem 0 .5rem; background: linear-gradient(225deg, var(--color-border) 0%, var(--color-surface) 49%, #0002 50%, transparent 58%), linear-gradient(225deg, transparent 50%, var(--color-bg-secondary) 50%); }
+</style>

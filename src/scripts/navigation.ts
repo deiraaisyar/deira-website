@@ -24,4 +24,8 @@ const observer = new IntersectionObserver(entries => {
   }
 }, { rootMargin: '-15% 0px -50% 0px', threshold: 0 });
 document.querySelectorAll('section[id]').forEach(section => observer.observe(section));
+const header = document.querySelector('header');
+const syncHeader = () => header?.classList.toggle('is-scrolled', scrollY > 24);
+addEventListener('scroll', syncHeader, { passive: true });
+syncHeader();
 export {};

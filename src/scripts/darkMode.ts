@@ -4,7 +4,7 @@ function syncThemeButton() {
   const dark = document.documentElement.classList.contains('dark');
   button?.setAttribute('aria-pressed', String(dark));
   button?.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0a0a0a' : '#ffffff');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#18191c' : '#fdfbf7');
 }
 button?.addEventListener('click', () => {
   const dark = document.documentElement.classList.toggle('dark');

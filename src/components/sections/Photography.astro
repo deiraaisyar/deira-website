@@ -1,0 +1,57 @@
+---
+import SectionCard from '../SectionCard.astro';
+import SectionHeading from '../SectionHeading.astro';
+import { photos } from '../../data/photos';
+---
+<SectionCard id="photography" tone="butter" labelledby="photography-heading">
+  <SectionHeading eyebrow="Behind the lens" title="moments i've framed" id="photography-heading" />
+  <!-- Photos hang on a line: scroll or drag sideways, click to enlarge. -->
+  <ul class="strip" data-gallery data-reveal>
+    {photos.map((photo, i) => (
+      <li style={`--i:${i}`}>
+        <button class="print paper-card tape" type="button" data-photo={photo.src} data-caption={photo.caption} data-camera={photo.camera}>
+          <img src={photo.src} alt={photo.caption} width={photo.width} height={photo.height} loading="lazy" draggable="false" />
+          <span>{photo.caption}<small>shot on {photo.camera}</small></span>
+        </button>
+      </li>
+    ))}
+  </ul>
+</SectionCard>
+
+<dialog id="lightbox" aria-labelledby="lightbox-caption">
+  <figure class="paper-card">
+    <img alt="" />
+    <figcaption><span id="lightbox-caption"></span><small></small></figcaption>
+  </figure>
+  <button class="icon-button" type="button" aria-label="Close photo">×</button>
+</dialog>
+
+<script>
+  import '../../scripts/gallery';
+  import '../../scripts/reveal';
+</script>
+<style>
+  .strip { list-style: none; margin: 0; padding: 1rem .5rem .5rem; display: flex; align-items: flex-start; gap: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; cursor: grab; scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip:global(.is-dragging), .strip:global(.is-dragging) * { cursor: grabbing; }
+  li { flex-shrink: 0; rotate: -2deg; transition: rotate .25s, translate .25s; }
+  li:nth-child(even) { rotate: 2deg; margin-top: .75rem; }
+  li:hover, li:focus-within { rotate: 0deg; translate: 0 -.4rem; }
+  .print { display: block; padding: .6rem .6rem .4rem; border-radius: .25rem; }
+  img { height: 15rem; width: auto; max-width: none; }
+  /* The caption never widens its photo. */
+  .print span { display: block; width: 0; min-width: 100%; min-height: 3.2em; padding-top: .4rem; font-family: var(--font-hand); font-size: .7rem; line-height: 1.6; text-align: center; }
+  .print small { display: block; margin-top: .2rem; font-size: .5625rem; line-height: 1.5; }
+  /* Like a print in the darkroom, each photo develops as it scrolls into view. */
+  li img { transition: filter 1.6s ease calc(var(--i) * .18s); }
+  :global([data-reveal='waiting']) img { filter: sepia(1) brightness(1.9) contrast(.35) blur(3px); }
+  dialog { position: fixed; inset: 0; margin: auto; padding: 0; border: 0; background: none; color: var(--color-text-primary); max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); overflow: visible; }
+  dialog::backdrop { background: #000000b0; backdrop-filter: blur(4px); }
+  figure { margin: 0; padding: .75rem .75rem .5rem; }
+  figure img { height: auto; width: auto; max-width: calc(100vw - 3.5rem); max-height: calc(100dvh - 9rem); }
+  figcaption { display: grid; justify-items: center; padding-top: .5rem; text-align: center; font-family: var(--font-hand); width: 0; min-width: 100%; }
+  small { font-family: var(--font-mono); color: var(--color-text-secondary); }
+  figcaption small { font-size: .6875rem; color: var(--color-text-secondary); }
+  dialog button { position: absolute; top: -.75rem; right: -.75rem; font-size: 1.25rem; }
+  @media (max-width: 600px) { img { height: 11rem; } }
+</style>

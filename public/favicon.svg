@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a0a0a"/><text x="32" y="43" text-anchor="middle" fill="#fafafa" font-family="'Plus Jakarta Sans', Arial, Helvetica, sans-serif" font-size="30" font-weight="800" letter-spacing="-1.5">DA</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- "DA" scribbled on a paper note. Letters are paths so no web font is needed. -->
+  <path d="M10 4q22-3 45 1 6 1 5 8 3 20-1 40-1 7-8 7-22 3-42-1-7-1-6-8-3-20 0-40 1-7 7-7Z" fill="#fdf6e3" stroke="#17151a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M9 47q20-6 47-3" fill="none" stroke="#facc15" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+  <g fill="none" stroke="#17151a" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 18q1 14-1 29M12 20q20-6 19 13-1 15-18 13"/>
+    <path d="M34 47q6-15 11-29 4 14 8 28M38 37q7-2 13-1"/>
+  </g>
+</svg>

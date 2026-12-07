@@ -1,0 +1,98 @@
+---
+// Opening scene: photos land on the desk, a "model" scribbles detection boxes and labels on them,
+// the camera flashes, and the portrait flies into its place in the hero.
+// Layout.astro adds `is-loading` to <html> for the first visit of a session; src/scripts/loader.ts runs it.
+// `box` is [left, top, width, height] in percent of the photo.
+const prints = [
+  { id: 'left', src: '/assets/photography/tuktuk.jpg', ratio: '2 / 3', box: [14, 50, 72, 46], tags: ['tuktuk 0.97'], color: '#ea580c' },
+  { id: 'me', src: '/assets/images/deira-film.jpg', ratio: '1', box: [27, 19, 40, 43], tags: ['AI/ML engineer 0.98', 'photographer 0.99'], color: '#1d5bd8' },
+  { id: 'right', src: '/assets/photography/nandi.jpg', ratio: '2 / 3', box: [4, 8, 84, 68], tags: ['nandi 0.95'], color: '#15803d' },
+];
+---
+<div id="loader">
+  <svg width="0" height="0" aria-hidden="true">
+    <!-- Makes the marker lines jitter like a flip-book. -->
+    <filter id="boil">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="1">
+        <animate attributeName="seed" values="1;2;3;4" dur=".5s" calcMode="discrete" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" scale="5" />
+    </filter>
+  </svg>
+
+  <div class="desk" aria-hidden="true">
+    {prints.map(({ id, src, ratio, box, tags, color }, i) => (
+      <figure class={`shot ${id}`} style={`--i:${i}; --ink:${color}`}>
+        <div class="photo" style={`aspect-ratio:${ratio}`}>
+          <img src={src} alt="" />
+          <div class="detection" style={`left:${box[0]}%; top:${box[1]}%; width:${box[2]}%; height:${box[3]}%`}><i></i></div>
+          <ul style={`left:${box[0]}%; top:${box[1] + box[3]}%`}>{tags.map((tag, t) => <li style={`--t:${t}`}>{tag}</li>)}</ul>
+        </div>
+        <figcaption>{id === 'me' ? 'this is Deira' : ''}</figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <div class="status" aria-hidden="true">
+    <p>training a model to know me… <b data-epoch>epoch 1/3</b></p>
+    <span class="bar"><span></span></span>
+  </div>
+  <button type="button" class="skip">skip ➔</button>
+  <div class="flash" aria-hidden="true"></div>
+</div>
+<script>import '../scripts/loader';</script>
+
+<style is:global>
+  #loader { display: none; }
+  html.is-loading, html.is-loading body { overflow: hidden; }
+  html.is-loading #loader { display: flex; }
+  /* Hold the hero handwriting until the intro is over. */
+  html.is-loading [data-handwriting] { animation-play-state: paused; }
+
+  #loader { position: fixed; inset: 0; z-index: 90; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; overflow: hidden; background-color: var(--color-bg); background-image: var(--paper); background-size: var(--paper-size); transition: background-color .5s, opacity .4s; }
+  #loader.is-leaving { background-color: transparent; background-image: none; pointer-events: none; }
+  #loader .desk { display: flex; align-items: center; justify-content: center; }
+
+  #loader .shot { --tilt: -7deg; position: relative; margin: 0 -.5rem; width: min(12rem, 27vw); padding: .5rem .5rem 1.6rem; background: #fffdf8; color: #17151a; box-shadow: 0 18px 40px #3b2f1a33; rotate: var(--tilt); opacity: 0; }
+  #loader .shot::before { content: ''; position: absolute; z-index: 3; top: -.7rem; left: 50%; width: 4rem; height: 1.3rem; translate: -50% 0; rotate: -4deg; background: #f1deabd9; }
+  #loader .me { --tilt: 2deg; z-index: 2; width: min(18rem, 46vw); }
+  #loader .right { --tilt: 7deg; }
+  #loader .photo { position: relative; }
+  #loader .photo img { width: 100%; height: 100%; object-fit: cover; }
+  #loader figcaption { position: absolute; inset: auto 0 .2rem; text-align: center; font-family: var(--font-hand); font-size: .75rem; }
+
+  /* 1. Prints are tossed onto the desk. */
+  #loader.is-playing .shot { animation: toss .55s cubic-bezier(.2, 1.35, .4, 1) calc(var(--i) * .18s) forwards; }
+  @keyframes toss { from { opacity: 0; translate: 0 -45vh; rotate: calc(var(--tilt) * 5); scale: 1.25; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+  /* 2. A marker draws a detection box round each subject… */
+  #loader .detection { position: absolute; filter: url(#boil); clip-path: inset(-10% 110% -10% -10%); }
+  #loader .detection i { position: absolute; inset: 0; border: 4px solid var(--ink); border-radius: 14px 5px 16px 6px / 6px 16px 5px 14px; }
+  #loader.is-playing .detection { animation: scribble .45s ease-in-out calc(.75s + var(--i) * .22s) forwards; }
+  @keyframes scribble { to { clip-path: inset(-10%); } }
+  /* …and slaps the labels on. */
+  #loader .photo ul { position: absolute; z-index: 4; list-style: none; margin: -.35rem 0 0; padding: 0; display: grid; justify-items: start; gap: .15rem; }
+  #loader .photo li { padding: 0 .45rem; background: var(--ink); color: #fff; font-family: var(--font-hand); font-size: clamp(.5rem, 1.7vw, .75rem); line-height: 1.8; white-space: nowrap; rotate: -2deg; scale: 0; }
+  #loader.is-playing .photo li { animation: slap .3s cubic-bezier(.3, 2, .5, 1) calc(1.15s + var(--i) * .22s + var(--t) * .25s) forwards; }
+  @keyframes slap { to { scale: 1; } }
+
+  /* The right print is overlapped on its left side, so its label hangs from the right. */
+  #loader .right .photo ul { left: auto !important; right: 8%; justify-items: end; }
+
+  #loader .status { display: grid; justify-items: center; gap: .6rem; padding-inline: 1rem; font-family: var(--font-hand); font-size: .9rem; text-align: center; color: var(--color-text-primary); }
+  #loader .status b { font-weight: 400; color: var(--color-accent); }
+  #loader .bar { width: min(18rem, 70vw); height: .9rem; padding: 2px; border: 2px solid currentColor; border-radius: 12px 4px 14px 5px / 5px 14px 4px 12px; }
+  #loader .bar span { display: block; width: 0; height: 100%; border-radius: inherit; background: repeating-linear-gradient(-55deg, #facc15 0 5px, #fde68a 5px 10px); }
+  #loader.is-playing .bar span { animation: fill 2.2s steps(14) forwards; }
+  @keyframes fill { to { width: 100%; } }
+  #loader .skip { position: absolute; right: 1.25rem; bottom: 1.25rem; border: 0; background: none; font-family: var(--font-hand); font-size: .85rem; color: var(--color-text-secondary); }
+
+  /* 3. Flash, side prints fly off, and the portrait heads for the hero. */
+  #loader .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #loader.is-leaving .flash { animation: flash .45s ease-out; }
+  @keyframes flash { 12% { opacity: .95; } }
+  #loader.is-leaving .shot { animation: none; opacity: 1; transition: translate .7s cubic-bezier(.65, 0, .25, 1), scale .7s cubic-bezier(.65, 0, .25, 1), rotate .7s, opacity .3s ease .45s; }
+  #loader.is-leaving .left { translate: -70vw 10vh; rotate: -40deg; }
+  #loader.is-leaving .right { translate: 70vw 10vh; rotate: 40deg; }
+  #loader.is-leaving .detection, #loader.is-leaving .photo ul, #loader.is-leaving .status, #loader.is-leaving .skip { opacity: 0; transition: opacity .2s; animation: none; }
+</style>

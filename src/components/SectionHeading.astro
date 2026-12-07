@@ -1,11 +1,12 @@
 ---
-interface Props { title: string; eyebrow: string; id?: string; note?: string; }
-const { title, eyebrow, id, note } = Astro.props;
+interface Props { title: string; eyebrow: string; id: string; }
+const { title, eyebrow, id } = Astro.props;
 ---
-<div class="section-heading"><div><p class="eyebrow">{eyebrow}</p><h2 id={id}>{title}</h2></div>{note && <p class="section-note">{note}</p>}</div>
+<div class="section-heading">
+  <p class="eyebrow">{eyebrow}</p>
+  <h2 id={id}>{title}</h2>
+</div>
 <style>
-  .section-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: end; margin-bottom: 2rem; }
-  .eyebrow { margin-bottom: .5rem; }
-  .section-note { color: var(--color-text-secondary); font-size: .8125rem; }
-  @media (max-width: 600px) { .section-note { display: none; } }
+  .section-heading { margin-bottom: 2rem; }
+  .eyebrow { margin-bottom: .25rem; }
 </style>

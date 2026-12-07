@@ -1,0 +1,16 @@
+---
+// Renders text, marking **keywords** with a highlighter stroke in rotating colours.
+interface Props { text: string; }
+const parts = Astro.props.text.split('**');
+---
+{parts.map((part, i) => (i % 2 ? <mark>{part}</mark> : part))}
+<style>
+  mark { --ink: #fde047b3; padding-inline: .15em; border-radius: 2px; background: var(--ink); color: var(--color-text-primary); font-weight: 600; }
+  mark:nth-of-type(4n + 2) { --ink: #bae6fdb3; }
+  mark:nth-of-type(4n + 3) { --ink: #fed7aab3; }
+  mark:nth-of-type(4n) { --ink: #bbf7d0b3; }
+  :global(.dark) mark { --ink: #facc1533; }
+  :global(.dark) mark:nth-of-type(4n + 2) { --ink: #38bdf833; }
+  :global(.dark) mark:nth-of-type(4n + 3) { --ink: #fb923c33; }
+  :global(.dark) mark:nth-of-type(4n) { --ink: #4ade8033; }
+</style>

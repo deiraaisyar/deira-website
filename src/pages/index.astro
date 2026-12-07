@@ -1,14 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Sketchpad from '../components/Sketchpad.astro';
+import Loader from '../components/Loader.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/sections/Hero.astro';
 import Projects from '../components/sections/Projects.astro';
 import Experiences from '../components/sections/Experiences.astro';
 import Achievements from '../components/sections/Achievements.astro';
+import Photography from '../components/sections/Photography.astro';
 import Contact from '../components/sections/Contact.astro';
 import Skills from '../components/sections/Skills.astro';
 ---
 <Layout>
+  <Loader />
   <Navbar />
   <main id="main">
     <Hero />
@@ -16,6 +20,8 @@ import Skills from '../components/sections/Skills.astro';
     <Experiences />
     <Achievements />
     <Skills />
+    <Photography />
     <Contact />
   </main>
+  <Sketchpad />
 </Layout>

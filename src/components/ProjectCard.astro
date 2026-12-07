@@ -1,27 +1,59 @@
 ---
 import ProjectShowcase from './ProjectShowcase.astro';
+import ToolTags from './ToolTags.astro';
 import type { Project } from '../types/project';
-interface Props { project: Project; }
-const { project } = Astro.props;
+interface Props { project: Project; number: number; }
+const { project, number } = Astro.props;
+const allTags = project.tools.length ? project.tools : (project.methods ?? []);
+// Three tags keep both cards to a single, matching row; the rest are in the details.
+const tags = allTags.slice(0, 3);
+const hidden = allTags.length - tags.length;
+const url = new URL(project.live ?? project.link);
+const address = (url.host + url.pathname).replace(/\/$|\.git$/g, '');
 ---
-<article class="project-card">
-  <button class="showcase-button" type="button" data-open-project={project.id} aria-label={'View ' + project.title + ' case study'}><ProjectShowcase variant={project.variant} title={project.title} thumb={project.thumb} /></button>
-  <div class="project-meta"><div><h3><button type="button" data-open-project={project.id}>{project.title}</button></h3><p>{project.category} · {project.date}</p></div><button class="project-plus" type="button" data-open-project={project.id} aria-label={'Open ' + project.title}>+</button></div>
+<article class="project-card paper-card tape">
+  <!-- The screenshot runs the full width of the card, under a browser bar. -->
+  <div class="browser">
+    <div class="bar"><i></i><i></i><i></i><span>{address}</span></div>
+    <button class="shot" type="button" data-open-project={project.id} aria-label={`View ${project.title} case study`}><ProjectShowcase variant={project.variant} title={project.title} thumb={project.thumb} /></button>
+  </div>
+  <div class="body">
+    <p class="label">№ {String(number).padStart(3, '0')}{project.live && <b>[live product]</b>}</p>
+    <h3><button type="button" data-open-project={project.id}>{project.title}</button></h3>
+    <p class="category">{project.category} · {project.date}</p>
+    <p class="summary">{project.summary}</p>
+    <div class="tags"><ToolTags tools={tags} logos={project.tools.length > 0} />{hidden > 0 && <span class="more">+{hidden}</span>}</div>
+    <div class="links">
+      {project.live && <a class="live" href={project.live} target="_blank" rel="noopener noreferrer">↗ launch live</a>}
+      <a href={project.link} target="_blank" rel="noopener noreferrer">{project.linkLabel.toLowerCase()}</a>
+      <button type="button" data-open-project={project.id}>details</button>
+    </div>
+  </div>
 </article>
 <style>
-  .project-card { min-width: 0; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-  .project-card :global(.project-visual) { transition: box-shadow .35s ease, border-color .35s ease; }
-  .project-plus { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .project-card:hover, .project-card:focus-within { transform: translateY(-.5rem) scale(1.025); }
-    .project-card:hover :global(.project-visual), .project-card:focus-within :global(.project-visual) { box-shadow: 0 1.25rem 2.5rem #00000026; border-color: var(--color-text-secondary); }
-    .project-card:hover .project-plus { transform: rotate(90deg); }
-  }
-  .showcase-button { display: block; width: 100%; border: 0; padding: 0; background: none; text-align: left; border-radius: var(--radius); }
-  .project-meta { display: flex; align-items: start; justify-content: space-between; gap: .9rem; margin-top: 1.1rem; }
-  h3 { font-size: 1rem; }
-  h3 button { background: none; border: 0; text-align: left; font: inherit; padding: 0; }
-  h3 button:hover { text-decoration: underline; text-underline-offset: .3rem; }
-  .project-meta p { color: var(--color-text-secondary); font-size: .75rem; margin-top: .35rem; }
-  .project-plus { display: inline-flex; justify-content: center; align-items: center; flex-shrink: 0; width: 2rem; height: 2rem; background: none; border: 0; font-size: 1.4rem; font-weight: 400; }
+  .project-card { min-width: 0; display: flex; flex-direction: column; border-radius: 1.25rem; }
+  button { background: none; border: 0; padding: 0; text-align: left; }
+  .browser { overflow: hidden; border-radius: 1.25rem 1.25rem 0 0; background: var(--color-bg-secondary); }
+  .bar { display: flex; align-items: center; gap: .35rem; padding: .6rem .9rem; font-family: var(--font-mono); font-size: .625rem; color: var(--color-text-secondary); }
+  .bar i { width: .55rem; height: .55rem; flex-shrink: 0; border-radius: 50%; background: #f43f5ecc; }
+  .bar i:nth-child(2) { background: #f59e0bcc; }
+  .bar i:nth-child(3) { background: #22c55ecc; }
+  .bar span { margin-left: .5rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .shot { display: block; width: 100%; overflow: hidden; }
+  .shot :global(.project-visual) { border: 0; border-radius: 0; transition: scale .35s ease; }
+  .shot:hover :global(.project-visual) { scale: 1.05; }
+  .shot :global(.thumbnail-cover) { padding: 0; }
+  .shot :global(.thumbnail-cover > img) { object-fit: cover; border-radius: 0; }
+  .body { flex: 1; display: flex; flex-direction: column; gap: .6rem; padding: 1rem 1.25rem 1.25rem; }
+  .label { display: flex; justify-content: space-between; gap: .5rem; font-family: var(--font-mono); font-size: .5625rem; color: var(--color-text-secondary); }
+  h3 { font-family: var(--font-sans); font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+  h3 button { font: inherit; }
+  .category { font-family: var(--font-hand); font-size: .75rem; color: var(--color-text-secondary); }
+  .summary { font-size: .8125rem; color: var(--color-text-secondary); }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  .more { font-family: var(--font-mono); font-size: .6875rem; color: var(--color-text-secondary); }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: auto; padding-top: .75rem; border-top: 1px dashed var(--color-border); font-family: var(--font-mono); font-size: .75rem; font-weight: 600; }
+  .links button { font: inherit; }
+  .links > :hover { text-decoration: underline; text-underline-offset: .3rem; }
+  .live { color: var(--color-accent); }
 </style>

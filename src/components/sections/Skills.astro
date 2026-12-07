@@ -1,18 +1,22 @@
 ---
-import ExpandableSection from '../ExpandableSection.astro';
-// Edit skill groups here; these follow the current CV.
-const groups = [
-  { label: 'Programming', skills: ['Python', 'SQL', 'C++', 'Java', 'JavaScript / TypeScript'] },
-  { label: 'Machine learning & data science', skills: ['Scikit-learn', 'TensorFlow', 'PyTorch', 'Pandas', 'NLP', 'Computer Vision', 'Multimodal AI', 'Clustering'] },
-  { label: 'Agentic AI', skills: ['LangChain', 'Hermes', 'RAG', 'FAISS', 'Ollama', 'vLLM', '9Router'] },
-  { label: 'Web development', skills: ['React', 'Next.js', 'Tailwind', 'Node.js', 'Express', 'Flask', 'FastAPI'] },
-  { label: 'Data & cloud', skills: ['PostgreSQL', 'MySQL', 'GCP', 'Docker', 'Azure', 'AWS', 'Airflow', 'Spark', 'Supabase'] },
-  { label: 'Tools', skills: ['Linux', 'Git', 'Hugging Face', 'Claude Code', 'Codex'] },
-];
+import SectionCard from '../SectionCard.astro';
+import SectionHeading from '../SectionHeading.astro';
+import { skillGroups } from '../../data/skills';
 ---
-<section class="shell skills-section" aria-label="Skills"><ExpandableSection label="Tools I work with" meta="AI, engineering & data"><div class="skill-groups">{groups.map(group=><div><h3>{group.label}</h3><div class="tag-list">{group.skills.map(skill=><span>{skill}</span>)}</div></div>)}</div></ExpandableSection></section>
+<SectionCard tone="oat" labelledby="skills-heading">
+  <SectionHeading eyebrow="My toolbox" title="things i work with" id="skills-heading" />
+  <div class="skill-groups">
+    {skillGroups.map(group => (
+      <div class="paper-card tape">
+        <h3>{group.label.toLowerCase()}</h3>
+        <div class="tag-list">{group.skills.map(skill => <span>{skill}</span>)}</div>
+      </div>
+    ))}
+  </div>
+</SectionCard>
 <style>
-  .skill-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2.5rem; }
-  h3 { font-size: .875rem; margin-bottom: .8rem; }
+  .skill-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.5rem; }
+  .paper-card { padding: 1.25rem; }
+  h3 { font-size: .85rem; margin-bottom: .75rem; }
   @media (max-width: 600px) { .skill-groups { grid-template-columns: 1fr; } }
 </style>

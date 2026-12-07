@@ -1,0 +1,13 @@
+---
+import { socialLinks } from '../data/profile';
+---
+<div class="social-links">
+  {socialLinks.map(({ label, href, icon }) => (
+    <a class="button" href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener noreferrer">
+      <img class="invertible" src={`/assets/icons/${icon}`} alt="" width="16" height="16" />{label}
+    </a>
+  ))}
+</div>
+<style>
+  .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+</style>

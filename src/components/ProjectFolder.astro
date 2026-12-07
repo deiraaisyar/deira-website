@@ -1,0 +1,42 @@
+---
+// The other projects, tucked into a manila folder that opens on click.
+import type { Project } from '../types/project';
+interface Props { projects: Project[]; }
+const { projects } = Astro.props;
+---
+<details>
+  <summary><span class="tab">📁 more projects</span><span class="count">{projects.length} files · <em></em></span></summary>
+  <ul>
+    {projects.map((project, i) => (
+      <li style={`--i:${i}`}>
+        <button class="paper-card" type="button" data-open-project={project.id}>
+          {project.thumb ? <img src={project.thumb} alt="" loading="lazy" width="320" height="180" /> : <span class="blank" aria-hidden="true">✎</span>}
+          <strong>{project.title}</strong>
+          <small>{project.date}</small>
+        </button>
+      </li>
+    ))}
+  </ul>
+</details>
+<style>
+  details { --folder: #e9cf94; margin-top: 2rem; }
+  :global(.dark) details { --folder: #4a3d1f; }
+  summary { display: flex; align-items: flex-end; list-style: none; border-bottom: .6rem solid var(--folder); transition: translate .2s; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { translate: 0 -.2rem; }
+  .tab { padding: .6rem 1.5rem .4rem; border-radius: .75rem .75rem 0 0; background: var(--folder); font-family: var(--font-hand); font-size: .875rem; }
+  .count { margin-left: auto; padding-bottom: .4rem; font-family: var(--font-mono); font-size: .6875rem; color: var(--color-text-secondary); }
+  em { font-style: normal; }
+  em::after { content: 'open ↓'; }
+  details[open] em::after { content: 'close ↑'; }
+  ul { list-style: none; margin: 0; padding: 1.25rem 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 1rem; border-radius: 0 0 1rem 1rem; background: color-mix(in srgb, var(--folder) 35%, transparent); }
+  /* Files slide out of the folder one after another. */
+  details[open] li { animation: pull-out .45s cubic-bezier(.2, 1.2, .4, 1) calc(var(--i) * .05s) backwards; }
+  @keyframes pull-out { from { opacity: 0; translate: 0 -1.5rem; rotate: -4deg; } }
+  button { display: flex; flex-direction: column; gap: .4rem; width: 100%; height: 100%; padding: .5rem .5rem .7rem; text-align: left; transition: translate .2s, rotate .2s; }
+  button:hover { translate: 0 -.25rem; rotate: -1deg; }
+  img, .blank { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .25rem; background: var(--color-bg-secondary); }
+  .blank { display: grid; place-items: center; font-size: 1.5rem; }
+  strong { font-size: .75rem; font-weight: 600; line-height: 1.45; }
+  small { margin-top: auto; font-family: var(--font-mono); font-size: .5625rem; color: var(--color-text-secondary); }
+</style>

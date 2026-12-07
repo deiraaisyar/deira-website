@@ -1,0 +1,17 @@
+---
+const colors = ['#f87171', '#fbbf24', '#4ade80', '#60a5fa', '#c084fc'];
+// Bulbs follow the same curve as the wire below.
+const bulbs = Array.from({ length: 17 }, (_, i) => {
+  const t = (i + .5) / 17;
+  return { x: t * 800, y: 6 + 4 * t * (1 - t) * 36, color: colors[i % colors.length] };
+});
+---
+<svg viewBox="0 0 800 62" aria-hidden="true">
+  <path d="M0 6Q400 78 800 6" fill="none" stroke="var(--color-text-muted)" stroke-width="1.5" />
+  {bulbs.map(({ x, y, color }) => <circle cx={x} cy={y + 7} r="5.5" fill={color} />)}
+</svg>
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  circle { filter: drop-shadow(0 0 5px currentColor); }
+  :global(.dark) circle { filter: drop-shadow(0 0 6px #fff6); }
+</style>

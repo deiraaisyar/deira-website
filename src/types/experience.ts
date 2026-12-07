@@ -5,8 +5,14 @@ export interface Experience {
   desc: string;
   category: 'work' | 'org';
   when: number;
+  /** One result worth seeing without unfolding the row. */
+  highlight?: string;
 }
 export interface Achievement {
+  photo?: string;
+  /** Short placing shown large, e.g. "1st" or "top 12". */
+  rank: string;
+  highlight?: string;
   title: string;
   org: string;
   desc: string;

@@ -1,0 +1,46 @@
+---
+// Work history as taped index cards pinned along a dashed pencil line.
+import type { Experience } from '../types/experience';
+interface Props { items: Experience[]; }
+const { items } = Astro.props;
+---
+<ol>
+  {items.map(item => (
+    <li>
+      <article class="paper-card tape">
+        <p class="date">{item.date}</p>
+        <h3>{item.title}</h3>
+        <p class="org">{item.org}</p>
+        {item.highlight && <p class="highlight"><span>{item.highlight}</span></p>}
+        <details>
+          <summary>read more</summary>
+          <p>{item.desc}</p>
+        </details>
+      </article>
+    </li>
+  ))}
+</ol>
+<style>
+  ol { list-style: none; margin: 0; padding: 0 0 0 2.25rem; position: relative; display: grid; gap: 1.75rem; }
+  ol::before { content: ''; position: absolute; left: .6rem; top: .5rem; bottom: .5rem; border-left: 2px dashed var(--color-text-muted); }
+  li { position: relative; }
+  /* A hand-drawn circle on the line; the first (latest) one is filled in. */
+  li::before { content: ''; position: absolute; left: -2.2rem; top: 1.4rem; width: 1rem; height: 1rem; border: 2px solid var(--color-text-primary); border-radius: 48% 52% 55% 45%; background: var(--color-surface); }
+  li:first-child::before { background: #fbbf24; }
+  /* Ruled index card with a red margin line. */
+  article { padding: 1.25rem 1.25rem 1rem 1.5rem; border-left: 3px solid #e5736380; transition: translate .2s ease; }
+  article:hover { translate: .3rem 0; }
+  .date { display: inline-block; padding: 0 .5rem; border: 1.5px solid currentColor; border-radius: .25rem; font-family: var(--font-mono); font-size: .6875rem; color: var(--color-text-secondary); rotate: -1.5deg; }
+  h3 { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; margin-top: .6rem; }
+  .org { font-size: .8125rem; color: var(--color-text-secondary); }
+  .highlight { margin-top: .6rem; font-size: .875rem; }
+  .highlight span { background: linear-gradient(transparent 55%, #fde04780 55% 92%, transparent 92%); }
+  :global(.dark) .highlight span { background-image: linear-gradient(transparent 55%, #facc1540 55% 92%, transparent 92%); }
+  details { margin-top: .6rem; font-size: .8125rem; color: var(--color-text-secondary); }
+  summary { width: fit-content; font-family: var(--font-hand); font-size: .75rem; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ' ↓'; }
+  details[open] summary::after { content: ' ↑'; }
+  details p { margin-top: .4rem; }
+  @media (max-width: 500px) { ol { padding-left: 1.5rem; } ol::before { left: .3rem; } li::before { left: -1.65rem; width: .8rem; height: .8rem; } }
+</style>
