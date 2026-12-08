@@ -6,7 +6,7 @@ import { photos } from '../../data/photos';
 <SectionCard id="photography" tone="butter" labelledby="photography-heading">
   <SectionHeading eyebrow="Behind the lens" title="moments i've framed" id="photography-heading" />
   <!-- Photos hang on a line: scroll or drag sideways, click to enlarge. -->
-  <ul class="strip" data-gallery data-reveal>
+  <ul class="strip" data-gallery data-drag-scroll data-reveal>
     {photos.map((photo, i) => (
       <li style={`--i:${i}`}>
         <button class="print paper-card tape" type="button" data-photo={photo.src} data-caption={photo.caption} data-camera={photo.camera}>
@@ -27,6 +27,7 @@ import { photos } from '../../data/photos';
 </dialog>
 
 <script>
+  import '../../scripts/dragScroll';
   import '../../scripts/gallery';
   import '../../scripts/reveal';
 </script>

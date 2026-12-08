@@ -24,8 +24,8 @@ const name = item.title.split('— ').pop();
   li:nth-child(even) { rotate: .5deg; }
   :global(.dark) li { --stub: #4a2b20; }
   /* Before scrolling into view: waiting off to one side. */
-  :global([data-reveal='waiting']) li { opacity: 0; translate: -4rem 0; rotate: -5deg; }
-  :global([data-reveal='waiting']) li:nth-child(even) { translate: 4rem 0; rotate: 5deg; }
+  :global([data-reveal='waiting']) li { opacity: 0; translate: 0 2rem; rotate: -4deg; }
+  :global([data-reveal='waiting']) li:nth-child(even) { rotate: 4deg; }
   /* The perforated stub tears away a little on hover. Half circles are punched out at the seam. */
   .stub { display: grid; place-content: center; justify-items: center; padding: .6rem .25rem; border-radius: .75rem 0 0 .75rem; border-right: 2px dashed var(--color-text-muted); text-align: center; transform-origin: right bottom; transition: translate .25s ease, rotate .25s ease; background: radial-gradient(circle at 100% 0, transparent .45rem, var(--stub) .47rem) top / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent .45rem, var(--stub) .47rem) bottom / 100% 51% no-repeat; }
   li:hover .stub { translate: -.4rem 0; rotate: -4deg; }

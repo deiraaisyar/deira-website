@@ -7,8 +7,8 @@ import StringLights from '../StringLights.astro';
 import { achievements } from '../../data/achievements';
 
 const hanging = achievements.filter(item => item.photo);
-// Only the four most recent of the other results get a ticket.
-const recent = achievements.filter(item => !item.photo).sort((a, b) => b.when - a.when).slice(0, 4);
+// The other results, newest first: four are in view, older ones are a swipe away.
+const stubs = achievements.filter(item => !item.photo).sort((a, b) => b.when - a.when);
 const podiums = achievements.filter(item => item.type === 'win').length;
 ---
 <SectionCard id="achievements" tone="blush" labelledby="achievements-heading">
@@ -27,11 +27,14 @@ const podiums = achievements.filter(item => item.type === 'win').length;
       </article>
     ))}
   </div>
-  <ul class="tickets" data-reveal>
-    {recent.map((item, i) => <Ticket achievement={item} index={i} />)}
+  <ul class="tickets" data-reveal data-drag-scroll tabindex="0" aria-label="More competition results, scroll sideways">
+    {stubs.map((item, i) => <Ticket achievement={item} index={i} />)}
   </ul>
 </SectionCard>
-<script>import '../../scripts/reveal';</script>
+<script>
+  import '../../scripts/reveal';
+  import '../../scripts/dragScroll';
+</script>
 <style>
   .polaroids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-block: .5rem 2.5rem; }
   article { padding: .6rem .6rem 1rem; rotate: -1.5deg; }
@@ -45,7 +48,11 @@ const podiums = achievements.filter(item => item.type === 'win').length;
   .org { font-family: var(--font-mono); font-size: .68rem; }
   .tally { margin: -1rem 0 1.5rem; font-size: .9375rem; }
   .tally b { font-family: var(--font-hand); font-weight: 400; font-size: 1.25rem; }
-  .tickets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
-  @media (max-width: 700px) { .tickets { grid-template-columns: minmax(0, 1fr); } }
+  /* Two rows that fill sideways. A sliver of the next column peeks in to invite a swipe. */
+  .tickets { list-style: none; margin: 0 -.5rem; padding: .5rem .5rem .9rem; display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: calc((100% - 3.5rem) / 2); gap: .85rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: .5rem; scrollbar-width: none; cursor: grab; }
+  .tickets::-webkit-scrollbar { display: none; }
+  .tickets > :global(*) { scroll-snap-align: start; }
+  .tickets:global(.is-dragging) { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  @media (max-width: 700px) { .tickets { grid-auto-columns: 88%; } }
   @media (max-width: 700px) { .polaroids { grid-template-columns: minmax(0, 1fr); gap: 2rem; max-width: 20rem; margin-inline: auto; } }
 </style>

@@ -43,8 +43,7 @@ const formEndpoint = 'https://formspree.io/f/meebgljj';
   #form-status { min-height: 1.5rem; font-size: .875rem; color: var(--color-text-secondary); }
   footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); font-family: var(--font-mono); font-size: .75rem; color: var(--color-text-secondary); }
   .signature { font-family: var(--font-hand); color: var(--color-text-primary); }
-  .to-top { padding: .35rem .9rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); }
-  .to-top:hover { border-color: var(--color-text-primary); }
+  .to-top:hover { color: var(--color-text-primary); text-decoration: underline; text-underline-offset: .3rem; }
   @media (max-width: 700px) { .contact-body { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
   @media (max-width: 480px) { .form-row { grid-template-columns: minmax(0, 1fr); } }
 </style>

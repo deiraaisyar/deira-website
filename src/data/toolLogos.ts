@@ -52,5 +52,5 @@ const logos: Record<string, string> = {
 
 export function toolLogo(name: string): string | undefined {
   const file = logos[name];
-  return file ? '/assets/tool-logos/' + encodeURIComponent(file) : undefined;
+  return file ? encodeURI('/assets/tool-logos/' + file) : undefined;
 }

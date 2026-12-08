@@ -2,21 +2,56 @@
 import SectionCard from '../SectionCard.astro';
 import SectionHeading from '../SectionHeading.astro';
 import { skillGroups } from '../../data/skills';
+import { toolLogo } from '../../data/toolLogos';
+
+const inks = ['#fde047', '#bae6fd', '#fed7aa', '#bbf7d0', '#fbcfe8', '#ddd6fe'];
+// Fixed, repeating tilts so the stickers look hand-placed but never move between builds.
+const tilts = [-2.5, 1.5, -1, 2.5, -1.5, 1];
+let count = 0;
 ---
 <SectionCard tone="oat" labelledby="skills-heading">
   <SectionHeading eyebrow="My toolbox" title="things i work with" id="skills-heading" />
-  <div class="skill-groups">
-    {skillGroups.map(group => (
-      <div class="paper-card tape">
-        <h3>{group.label.toLowerCase()}</h3>
-        <div class="tag-list">{group.skills.map(skill => <span>{skill}</span>)}</div>
+  <!-- One notebook sheet: a highlighted label per row, with its tools as die-cut stickers. -->
+  <dl class="sheet paper-card tape" data-reveal>
+    {skillGroups.map((group, g) => (
+      <div class="row">
+        <dt><span style={`--ink:${inks[g % inks.length]}`}>{group.label.toLowerCase()}</span></dt>
+        <dd>
+          <ul>
+            {group.skills.map(skill => {
+              const logo = toolLogo(skill.split(' / ')[0]);
+              const i = count++;
+              return (
+                <li style={`--i:${i}; --tilt:${tilts[i % tilts.length]}deg`}>
+                  {logo
+                    ? <img src={logo} alt="" width="18" height="18" loading="lazy" />
+                    : <i aria-hidden="true" style={`--ink:${inks[g % inks.length]}`}>{skill[0]}</i>}
+                  {skill}
+                </li>
+              );
+            })}
+          </ul>
+        </dd>
       </div>
     ))}
-  </div>
+  </dl>
 </SectionCard>
+<script>import '../../scripts/reveal';</script>
 <style>
-  .skill-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.5rem; }
-  .paper-card { padding: 1.25rem; }
-  h3 { font-size: .85rem; margin-bottom: .75rem; }
-  @media (max-width: 600px) { .skill-groups { grid-template-columns: 1fr; } }
+  .sheet { margin: 0; padding: .5rem 1.5rem; border-radius: 1.25rem; }
+  .row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding-block: 1.1rem; border-bottom: 1px dashed var(--color-border); }
+  .row:last-child { border-bottom: 0; }
+  dt { font-family: var(--font-hand); font-size: .8rem; line-height: 2; }
+  dt span { background: linear-gradient(transparent 55%, var(--ink) 55% 92%, transparent 92%); box-decoration-break: clone; }
+  :global(.dark) dt span { background: linear-gradient(transparent 55%, color-mix(in srgb, var(--ink) 30%, transparent) 55% 92%, transparent 92%); }
+  dd { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem .55rem; }
+  /* Stickers stay white in dark mode so every logo remains readable. */
+  li { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .75rem .3rem .45rem; border-radius: .7rem; background: #fff; color: #17151a; box-shadow: 0 0 0 1px #0000000f, 0 2px 5px #3b2f1a2b; font-size: .75rem; font-weight: 500; rotate: var(--tilt); transition: rotate .2s, scale .25s cubic-bezier(.3, 1.8, .5, 1), translate .2s, opacity .3s ease calc(var(--i) * 25ms); }
+  li:hover { rotate: 0deg; scale: 1.12; translate: 0 -.2rem; }
+  [data-reveal='waiting'] li { opacity: 0; scale: .4; }
+  img, i { width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
+  img { object-fit: contain; }
+  i { display: grid; place-items: center; border-radius: 50%; background: var(--ink); font-family: var(--font-hand); font-style: normal; font-size: .65rem; line-height: 1; }
+  @media (max-width: 600px) { .sheet { padding-inline: 1rem; } .row { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }
 </style>

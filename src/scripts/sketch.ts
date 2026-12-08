@@ -3,7 +3,7 @@ import { playPencil } from './sound';
 // Points are stored relative to the page's horizontal centre, so doodles stay put on resize.
 type Point = { x: number; y: number };
 // Controls, and the whole navigation bar so a near miss there never leaves a dot.
-const SKIP = 'header nav, a, button, input, textarea, select, label, summary, dialog, [data-book], #loader';
+const SKIP = 'header nav, a, button, input, textarea, select, label, summary, dialog, [data-book], [data-drag-scroll], #loader';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#sketch-canvas');
 const toggle = document.querySelector<HTMLButtonElement>('#sketch-toggle');

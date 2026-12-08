@@ -77,8 +77,6 @@
   .tape::before { content: ''; position: absolute; z-index: 2; top: -.6rem; left: 50%; width: 4.25rem; height: 1.25rem; translate: -50% 0; rotate: -3deg; background: var(--tape); pointer-events: none; }
   .paper-card { position: relative; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: .5rem; box-shadow: var(--shadow); }
   .dark .invertible { filter: invert(1); }
-  .tag-list { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .tag-list span { display: inline-block; padding: .3rem .65rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text-secondary); font-family: var(--font-mono); font-size: .72rem; }
   .dialog-open { overflow: hidden; }
 }
 
