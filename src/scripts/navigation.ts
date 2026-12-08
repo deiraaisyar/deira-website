@@ -12,6 +12,8 @@ menu?.addEventListener('click', () => {
   links?.classList.toggle('is-open', open);
 });
 links?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+// Tapping anywhere outside the bar closes the menu.
+document.addEventListener('pointerdown', event => { if (!(event.target as Element).closest('header nav')) closeMenu(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); } });
 matchMedia('(min-width: 768px)').addEventListener('change', closeMenu);
 const observer = new IntersectionObserver(entries => {

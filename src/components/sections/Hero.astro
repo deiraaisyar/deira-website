@@ -24,7 +24,7 @@ const name = profile.name;
     </div>
     {profile.intro.map(line => <p class="intro"><Highlighted text={line} /></p>)}
     <p class="intro">
-      <Highlighted text={profile.photography.text} />
+      <Highlighted text={profile.photography.text} />{' '}
       <a class="book" href="#contact">{profile.photography.link}</a>
     </p>
     <SocialLinks />
