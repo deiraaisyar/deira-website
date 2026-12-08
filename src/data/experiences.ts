@@ -50,7 +50,7 @@ export const experiences: Experience[] = [
   {
     "title": "Research and Competition Staff",
     "highlight": "Led Data Royale 2025 for 25 freshman teams",
-    "org": "Intelligent Systems Research Group · UGM",
+    "org": "Kotak Riset Sistem Cerdas UGM",
     "date": "Aug 2025 – Present",
     "category": "org",
     "when": 202508,
