@@ -19,7 +19,7 @@ let count = 0;
         <dd>
           <ul>
             {group.skills.map(skill => {
-              const logo = toolLogo(skill.split(' / ')[0]);
+              const logo = toolLogo(skill);
               const i = count++;
               return (
                 <li style={`--i:${i}; --tilt:${tilts[i % tilts.length]}deg`}>

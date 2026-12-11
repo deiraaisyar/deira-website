@@ -1,6 +1,14 @@
 // Maps a tool name (as written in a project's `tools`) to its logo in public/assets/tool-logos/. Methodology names don't belong here.
 // To add a logo: drop the SVG in that folder and add one line here. Tools without an entry show as plain text.
 const logos: Record<string, string> = {
+  // AI brand marks from @lobehub/icons (MIT), Spark from devicon (MIT), 9Router from its own repository.
+  '9Router': '9router.svg',
+  'AWS': 'aws.svg',
+  'Claude Code': 'claude.svg',
+  'Codex': 'openai.svg',
+  'Hermes': 'hermes.svg',
+  'Ollama': 'ollama.svg',
+  'Spark': 'spark.svg',
   'Android': 'Android.svg',
   'Apache Airflow': 'Apache Airflow.svg',
   'Airflow': 'Apache Airflow.svg',
