@@ -7,6 +7,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-open-project]').forEach(butt
     lastTrigger = button;
     activeDialog = dialog;
     dialog.showModal();
+    dialog.querySelector('video')?.play().catch(() => { /* Controls are there to start it by hand. */ });
     dialog.scrollTop = 0;
     document.documentElement.classList.add('dialog-open');
   });
@@ -18,6 +19,7 @@ document.querySelectorAll<HTMLDialogElement>('.project-dialog').forEach(dialog =
     if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    dialog.querySelector('video')?.pause();
     document.documentElement.classList.remove('dialog-open');
     activeDialog = null;
     lastTrigger?.focus({ preventScroll: true });

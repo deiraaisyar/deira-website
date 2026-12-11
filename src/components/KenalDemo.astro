@@ -1,0 +1,46 @@
+---
+// Plays real screens of kenal-e.vercel.app over the thumbnail: home → pick a photo → scanning → result.
+// Frames live in public/assets/demo/; replace them to show a different item.
+// Runs while the card is hovered or focused, or while in view on touch screens.
+// `always` keeps it playing regardless of hover, as in the project details.
+interface Props { always?: boolean; }
+const { always = false } = Astro.props;
+const frame = (name: string) => `/assets/demo/kenal-${name}.jpg`;
+---
+<span class:list={['demo', { 'is-playing': always }]} aria-hidden="true" data-autoplay={!always}>
+  <span class="screen home"><img src={frame('home')} alt="" loading="lazy" /></span>
+  <span class="screen scan"><img src={frame('scan')} alt="" loading="lazy" /></span>
+  <span class="screen result"><img src={frame('result')} alt="" loading="lazy" /></span>
+  <img class="picked" src={frame('photo')} alt="" loading="lazy" />
+  <svg class="cursor" viewBox="0 0 24 24"><path d="M4 2l16 11-7 1.500 4 7-3.500 1.800-4-7L4 21Z" fill="#fff" stroke="#17151a" stroke-width="1.5" stroke-linejoin="round" /></svg>
+</span>
+<script>import '../scripts/demo';</script>
+<style is:global>
+  .demo { --loop: 9s; position: absolute; inset: 0; z-index: 2; display: block; overflow: hidden; background: #fafaf8; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .demo .screen { position: absolute; inset: 0; display: block; overflow: hidden; opacity: 0; }
+  .demo .screen img { display: block; width: 100%; height: auto; }
+  .demo .picked { position: absolute; left: 22%; top: 18%; width: 56%; border: 4px solid #fff; border-radius: .5rem; box-shadow: 0 10px 28px #0005; opacity: 0; }
+  .demo .cursor { position: absolute; width: 1.6rem; left: 84%; top: 90%; filter: drop-shadow(0 2px 3px #0004); }
+
+  .demo.is-playing, .project-card:hover .demo, .project-card:focus-within .demo { opacity: 1; }
+  :is(.demo.is-playing, .project-card:hover .demo, .project-card:focus-within .demo) {
+    .home { animation: kd-home var(--loop) infinite; }
+    .home img { animation: kd-home-pan var(--loop) ease-in-out infinite; }
+    .picked { animation: kd-picked var(--loop) infinite; }
+    .scan { animation: kd-scan var(--loop) infinite; }
+    .scan img { animation: kd-scan-pan var(--loop) infinite; }
+    .result { animation: kd-result var(--loop) infinite; }
+    .result img { animation: kd-result-pan var(--loop) ease-in-out infinite; }
+    .cursor { animation: kd-cursor var(--loop) ease-in-out infinite; }
+  }
+  /* Timeline: home 0-34%, photo 34-46%, scanning 46-62%, result 62-100%. Pans are in % of each frame. */
+  @keyframes kd-home { 0%, 41% { opacity: 1; } 45%, 100% { opacity: 0; } }
+  @keyframes kd-home-pan { 0%, 7% { translate: 0 0; } 20%, 100% { translate: 0 -55%; } }
+  @keyframes kd-picked { 0%, 32% { opacity: 0; translate: 0 40%; scale: .8; } 36%, 45% { opacity: 1; translate: 0 0; scale: 1; } 49%, 100% { opacity: 0; translate: 0 0; scale: .9; } }
+  @keyframes kd-scan { 0%, 43% { opacity: 0; } 47%, 61% { opacity: 1; } 64%, 100% { opacity: 0; } }
+  @keyframes kd-scan-pan { 0%, 100% { translate: 0 -17.5%; } }
+  @keyframes kd-result { 0%, 61% { opacity: 0; } 65%, 97% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes kd-result-pan { 0%, 74% { translate: 0 -9.5%; } 86%, 100% { translate: 0 -46.5%; } }
+  @keyframes kd-cursor { 0%, 14% { left: 84%; top: 90%; opacity: 1; scale: 1; } 26% { left: 52%; top: 66%; scale: 1; } 29% { left: 52%; top: 66%; scale: .75; } 32% { left: 52%; top: 66%; scale: 1; opacity: 1; } 36%, 100% { left: 52%; top: 66%; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .demo { display: none; } }
+</style>

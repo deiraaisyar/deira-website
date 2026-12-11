@@ -14,6 +14,8 @@ export interface Project {
   thumb?: string;
   variant: 'kenal' | 'umkm' | 'waste' | 'thumbnail' | 'image' | 'generic';
   featured: boolean;
+  /** Silent screen recordings: a short loop for the card and a longer one for the details. */
+  video?: { preview: string; full: string };
   challenge?: string;
   approach?: string;
   headline?: string;

@@ -10,7 +10,10 @@ const { projects } = Astro.props;
     {projects.map((project, i) => (
       <li style={`--i:${i}`}>
         <button class="paper-card" type="button" data-open-project={project.id}>
-          {project.thumb ? <img src={project.thumb} alt="" loading="lazy" width="320" height="180" /> : <span class="blank" aria-hidden="true">✎</span>}
+          <span class="media">
+            {project.thumb ? <img src={project.thumb} alt="" loading="lazy" width="320" height="180" /> : <span class="blank" aria-hidden="true">✎</span>}
+            {project.video && <video src={project.video.preview} muted loop playsinline preload="none" aria-hidden="true" data-hover-video />}
+          </span>
           <strong>{project.title}</strong>
           <small>{project.date}</small>
         </button>
@@ -18,6 +21,7 @@ const { projects } = Astro.props;
     ))}
   </ul>
 </details>
+<script>import '../scripts/demo';</script>
 <style>
   details { --folder: #e9cf94; margin-top: 2rem; }
   :global(.dark) details { --folder: #4a3d1f; }
@@ -36,6 +40,9 @@ const { projects } = Astro.props;
   button { display: flex; flex-direction: column; gap: .4rem; width: 100%; height: 100%; padding: .5rem .5rem .7rem; text-align: left; transition: translate .2s, rotate .2s; }
   button:hover { translate: 0 -.25rem; rotate: -1deg; }
   img, .blank { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .25rem; background: var(--color-bg-secondary); }
+  .media { position: relative; display: block; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: .25rem; opacity: 0; transition: opacity .25s; }
+  video:global(.is-playing) { opacity: 1; }
   .blank { display: grid; place-items: center; font-size: 1.5rem; }
   strong { font-size: .75rem; font-weight: 600; line-height: 1.45; }
   small { margin-top: auto; font-family: var(--font-mono); font-size: .5625rem; color: var(--color-text-secondary); }

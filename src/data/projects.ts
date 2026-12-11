@@ -45,6 +45,10 @@ export const projects: Project[] = [
   {
     "id": "umkm",
     "title": "UMKM Customer Service AI",
+    "video": {
+      "preview": "/assets/demo/umkm-preview.mp4",
+      "full": "/assets/demo/umkm-full.mp4"
+    },
     "shortTitle": "UMKM AI.",
     "date": "Jun 2026",
     "category": "Generative AI / Multimodal Search",
@@ -84,6 +88,11 @@ export const projects: Project[] = [
   {
     "id": "waste",
     "title": "Waste Image Classification",
+    "thumb": "/assets/demo/waste.jpg",
+    "video": {
+      "preview": "/assets/demo/waste.mp4",
+      "full": "/assets/demo/waste.mp4"
+    },
     "shortTitle": "Waste Classification.",
     "date": "Jul 2026",
     "category": "Computer Vision / Image Classification",
@@ -122,6 +131,10 @@ export const projects: Project[] = [
   {
     "id": "traffic-signal-violation-detection",
     "title": "Traffic Signal Violation Detection",
+    "video": {
+      "preview": "/assets/demo/traffic.mp4",
+      "full": "/assets/demo/traffic.mp4"
+    },
     "shortTitle": "Traffic Signal Violation Detection",
     "date": "May 2026",
     "category": "Computer Vision / Object Tracking",
@@ -172,6 +185,10 @@ export const projects: Project[] = [
   {
     "id": "bisacare-ai",
     "title": "BISACare-AI",
+    "video": {
+      "preview": "/assets/demo/bisacare.mp4",
+      "full": "/assets/demo/bisacare.mp4"
+    },
     "shortTitle": "BISACare-AI",
     "date": "Jul 2025 – Sep 2025",
     "category": "Generative AI / Health Insurance",
@@ -227,25 +244,12 @@ export const projects: Project[] = [
     "featured": false
   },
   {
-    "id": "optiweight-ai-integrated-health-recommendation-app",
-    "title": "OptiWeight: AI-Integrated Health Recommendation App",
-    "shortTitle": "OptiWeight: AI-Integrated Health Recommendation App",
-    "date": "Apr 2025 – May 2025",
-    "category": "Generative AI / Mobile Development",
-    "description": "Developed a mobile app offering personalized weight-optimization plans by integrating Gemini AI with Android and Firebase for real-time health insights. Built a real-time Express.js backend API handling user data, AI prompt generation, authentication, and scalable cloud storage.",
-    "summary": "Developed a mobile app offering personalized weight-optimization plans by integrating Gemini AI with Android and Firebase for real-time health insights.",
-    "tools": [
-      "Android",
-      "JavaScript"
-    ],
-    "link": "https://github.com/deiraaisyar/optiweight-app",
-    "linkLabel": "GitHub",
-    "variant": "generic",
-    "featured": false
-  },
-  {
     "id": "helmaware-smart-safety-monitoring-for-construction-workers",
     "title": "HelmAware: Smart Safety Monitoring for Construction Workers",
+    "video": {
+      "preview": "/assets/demo/helmaware.mp4",
+      "full": "/assets/demo/helmaware.mp4"
+    },
     "shortTitle": "HelmAware: Smart Safety Monitoring for Construction Workers",
     "date": "Jan 2025 – May 2025",
     "category": "Computer Vision / IoT",

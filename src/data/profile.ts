@@ -6,7 +6,7 @@ export const profile = {
   // Side gig shown under the intro; the link jumps to the contact form.
   photography: {
     text: "📸 I'm also a new **photographer**. Need photos of your moment?",
-    link: 'book a session →',
+    link: 'contact me →',
   },
   // For the clickable name. To use a real recording, put it in public/ and set e.g. nameAudio: '/deira.mp3'.
   nameAudio: undefined as string | undefined,
