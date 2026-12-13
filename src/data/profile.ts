@@ -5,7 +5,7 @@ export const profile = {
   email: 'deiraaisyarefani@gmail.com',
   // Side gig shown under the intro; the link jumps to the contact form.
   photography: {
-    text: "📸 I'm also a new **photographer**. Need photos of your moment?",
+    text: "📸 I'm also into **photography**. Need photos of your moment?",
     link: 'contact me →',
   },
   // For the clickable name. To use a real recording, put it in public/ and set e.g. nameAudio: '/deira.mp3'.
