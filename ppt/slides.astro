@@ -1,0 +1,258 @@
+---
+// One <div class="slide"> per slide, built from the website's own components. See ppt/make.mjs.
+import Layout from '../src/layouts/Layout.astro';
+import SectionCard from '../src/components/SectionCard.astro';
+import SectionHeading from '../src/components/SectionHeading.astro';
+import Highlighted from '../src/components/Highlighted.astro';
+import SocialLinks from '../src/components/SocialLinks.astro';
+import ToolTags from '../src/components/ToolTags.astro';
+import AwardPolaroids from '../src/components/AwardPolaroids.astro';
+import StringLights from '../src/components/StringLights.astro';
+import Ticket from '../src/components/Ticket.astro';
+import Skills from '../src/components/sections/Skills.astro';
+import { profile } from '../src/data/profile';
+import { projects } from '../src/data/projects';
+import { experiences } from '../src/data/experiences';
+import { achievements } from '../src/data/achievements';
+
+const newest = <T extends { when: number }>(list: T[]) => [...list].sort((a, b) => b.when - a.when);
+const work = newest(experiences.filter(e => e.category === 'work')).slice(0, 3);
+const orgs = newest(experiences.filter(e => e.category === 'org'));
+// "OMAH TI UGM · On-site" -> name "OMAH TI UGM", initials "OT"
+const orgName = (org: string) => org.split(' · On-site')[0];
+const initials = (org: string) => org.split(' ').filter(word => /^[A-Za-z]/.test(word)).slice(0, 2).map(word => word[0]).join('');
+const ordered = [...projects.filter(p => p.featured), ...projects.filter(p => !p.featured)];
+// label, shown text, link, icon, sticky-note colour
+const contacts = [
+  ['github', 'github.com/deiraaisyar', 'https://github.com/deiraaisyar', 'github-logo.svg', '#fde68a'],
+  ['linkedin', 'linkedin.com/in/deiraaisyar', 'https://linkedin.com/in/deiraaisyar', 'linkedin-logo.svg', '#bae6fd'],
+  ['email', profile.email, `mailto:${profile.email}`, 'envelope.svg', '#fed7aa'],
+  ['portfolio', 'deiraaisyar.vercel.app', 'https://deiraaisyar.vercel.app', 'pin.svg', '#bbf7d0'],
+];
+// Projects whose picture opens something elsewhere instead of holding an embedded video.
+const photoLinks: Record<string, { url: string; badge: string }> = {
+  'recommendation-engine-for-jobs-courses-majors-careers': { url: 'https://deiraaisyar.vercel.app/reports/recommendation-engine.pdf', badge: '↗ read the report' },
+  'kenal': { url: 'https://kenal-e.vercel.app/', badge: '↗ try it live' },
+  'bisacare-ai': { url: 'https://deiraaisyar.vercel.app/assets/demo/bisacare.mp4', badge: '▶ watch the demo' },
+  'crowd-localization-via-attention-guided-density-estimation': { url: 'https://drive.google.com/file/d/1H50mC0vSiWg9iZEgXK_DHs9lKUbuF0f7/view?usp=sharing', badge: '↗ see the slides' },
+  'helmaware-smart-safety-monitoring-for-construction-workers': { url: 'https://youtu.be/WJNQb5I8uZY', badge: '▶ watch the demo' },
+};
+const tones = ['oat', 'butter', 'apricot', 'blush'] as const;
+const hanging = achievements.filter(a => a.photo).slice(0, 3);
+const stubs = newest(achievements.filter(a => !a.photo));
+const address = (url: string) => url.replace(/^https?:\/\/(www\.)?|\/$|\.git$|\?.*$/g, '');
+---
+<Layout>
+  <!-- 1. Cover -->
+  <div class="slide"><div class="fit"><SectionCard tone="oat" labelledby="slide-cover"><div class="cover">
+    <figure class="polaroid paper-card tape"><img src={profile.photo} alt="" /><figcaption>{profile.name}</figcaption></figure>
+    <div>
+      <h1 id="slide-cover"><span class="ink">Deira</span>'s<br />Portfolio</h1>
+      <p class="role">{profile.fullName} · {profile.role}</p>
+      {profile.intro.map(line => <p class="intro"><Highlighted text={line} /></p>)}
+      <SocialLinks />
+    </div>
+  </div></SectionCard></div></div>
+
+  <!-- 2. Work experience comes first: it matters most. -->
+  <div class="slide"><div class="fit">
+    <SectionCard tone="butter" labelledby="slide-work">
+      <SectionHeading eyebrow="Career so far" title="work experience" id="slide-work" />
+      <div class="jobs">
+        {work.map(job => (
+          <article class="paper-card">
+            <div class="head">
+              <h3>{job.title}</h3>
+              <p class="when">{job.date}</p>
+              <p class="where">{job.org}</p>
+            </div>
+            <ul>{(job.points ?? [job.desc]).map(point => <li>{point}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </SectionCard>
+  </div></div>
+
+  <!-- 3. One per project -->
+  {ordered.map((project, i) => (
+    <div class="slide"><div class="fit">
+      <SectionCard tone={tones[i % 4]} labelledby={`slide-${project.id}`} wide>
+        <SectionHeading eyebrow={`Project ${String(i + 1).padStart(2, '0')} · ${project.category} · ${project.date}`} title={project.title} id={`slide-${project.id}`} />
+        <div class="project">
+          <div class="paper-card story">
+            <p>{project.description}</p>
+            {project.results && <dl>{project.results.slice(0, 3).map(r => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>}
+            {project.architecture && (
+              <a class="diagram" href={project.link.replace(/\.git$/, '') + '/blob/HEAD/assets/architecture.png'}>
+                <img src={project.architecture.replace('.jpg', '-overlay.png')} alt={`${project.title} architecture`} />
+              </a>
+            )}
+            <ToolTags tools={[...new Set([...project.tools, ...(project.methods ?? [])])]} />
+            <p class="links">
+              {project.live && <a href={project.live}>↗ live demo</a>}
+              <a href={project.link}>{project.linkLabel.toLowerCase()}</a>
+            </p>
+          </div>
+          <div class="visuals">
+            <div class="paper-card browser tape">
+              <p class="bar"><i></i><i></i><i></i><span>{address(project.live ?? project.link)}</span></p>
+              {photoLinks[project.id] ? (
+                <a class="screen" href={photoLinks[project.id].url}>
+                  <img src={project.thumb} alt="" />
+                  <span class="badge">{photoLinks[project.id].badge}</span>
+                </a>
+              ) : (
+                <div class="screen" data-video={project.video?.full}>{project.thumb && <img src={project.thumb} alt="" />}</div>
+              )}
+            </div>
+          </div>
+        </div>
+      </SectionCard>
+    </div></div>
+  ))}
+
+  <!-- 4. Organisation -->
+  <div class="slide"><div class="fit">
+    <SectionCard tone="apricot" labelledby="slide-org" wide>
+      <SectionHeading eyebrow="Campus life & teams" title="organization" id="slide-org" />
+      <div class="orgs">
+        <ul class="leading">
+          {orgs.map((role, i) => (
+            <li class="paper-card tape" style={`--note:${['#fde68a', '#bae6fd', '#bbf7d0', '#fed7aa'][i % 4]}`}>
+              <span class="logo">{initials(role.org)}</span>
+              <strong>{role.title}</strong>
+              <span class="who">{orgName(role.org)}</span>
+              <span class="when">{role.date}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </SectionCard>
+  </div></div>
+
+  <!-- 4. Competitions -->
+  <div class="slide"><div class="fit">
+    <SectionCard tone="blush" labelledby="slide-wins">
+      <SectionHeading eyebrow="Competitions" title="moments i'm proud of" id="slide-wins" />
+      <StringLights />
+      <AwardPolaroids awards={hanging} />
+    </SectionCard>
+  </div></div>
+  <div class="slide"><div class="fit">
+    <SectionCard tone="blush" labelledby="slide-more">
+      <SectionHeading eyebrow="Competitions" title="more results" id="slide-more" />
+      <ul class="stubs">{stubs.map((item, i) => <Ticket achievement={item} index={i} />)}</ul>
+    </SectionCard>
+  </div></div>
+
+  <!-- 5. Toolbox -->
+  <div class="slide"><div class="fit"><Skills /></div></div>
+
+  <!-- 6. Closing -->
+  <div class="slide"><div class="fit">
+    <SectionCard tone="apricot" labelledby="slide-bye">
+      <div class="bye">
+        <StringLights />
+        <h2 id="slide-bye"><span>thank you!</span></h2>
+        <p>got an idea? let's talk.</p>
+        <ul>
+          {contacts.map(([label, text, href, icon, color]) => (
+            <li class="paper-card tape" style={`--note:${color}`}>
+              <img src={`/assets/icons/${icon}`} alt="" />
+              <strong>{label}</strong>
+              <a href={href}>{text}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </SectionCard>
+  </div></div>
+</Layout>
+
+<style is:global>
+  :root { --content-width: 1180px; }
+  body { width: 1280px; }
+  .skip-link { display: none; }
+  /* Scrollbars would be photographed along with the slides. */
+  html { scrollbar-gutter: auto; scrollbar-width: none; }
+  /* A slide is exactly 16:9. */
+  .slide { position: relative; width: 1280px; height: 720px; overflow: hidden; display: flex; align-items: center; justify-content: center; background-color: var(--color-bg); background-image: var(--paper); }
+  .fit { width: 1280px; flex-shrink: 0; }
+  .fit section { padding-block: 0; }
+  /* Every slide shows the same card in the same place; only what is inside adapts (see make.mjs). */
+  .slide .fit section.shell { width: 1200px; }
+  .slide .fit .card { display: flex; flex-direction: column; height: 660px; padding: 36px 44px; }
+  .slide .room { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .slide .body { width: 100%; flex-shrink: 0; }
+  .jobs { display: grid; gap: 14px; }
+  .jobs article { padding: 16px 24px 16px 22px; border-left: 4px solid #e5736390; }
+  .jobs .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+  .jobs h3 { font-family: var(--font-sans); font-size: 18px; font-weight: 600; }
+  .jobs .when { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-secondary); }
+  .jobs .where { font-size: 13px; color: var(--color-text-secondary); }
+  .jobs ul { margin: 8px 0 0; padding-left: 18px; list-style: disc; font-size: 14px; line-height: 1.55; }
+
+  .cover { display: grid; grid-template-columns: 360px minmax(0, 640px); gap: 72px; justify-content: center; align-items: center; }
+  .cover .polaroid { margin: 0; padding: 16px 16px 6px; rotate: -3deg; }
+  .cover .polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .cover figcaption { font-family: var(--font-hand); font-size: 22px; text-align: center; }
+  .cover h1 { font-size: 72px; line-height: 1.45; }
+  .cover .ink { color: #1d5bd8; background: linear-gradient(transparent 45%, #fde04780 45% 88%, transparent 88%); }
+  .cover .role { font-family: var(--font-hand); font-size: 22px; margin-bottom: 18px; }
+  .cover .intro { font-family: var(--font-mono); font-size: 16px; margin-bottom: 12px; color: var(--color-text-secondary); }
+  .cover .social-links { margin-top: 22px; }
+  /* Contacts are on the last slide; the cover keeps only the resume. */
+  .cover .social-links a:not([href$=".pdf"]) { display: none; }
+
+  .slide .section-heading { margin-bottom: 1.25rem; }
+  .project { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 24px; align-items: center; }
+  .story { display: flex; flex-direction: column; gap: 16px; padding: 22px; font-size: 15px; }
+  .story dl { display: flex; gap: 26px; }
+  .story dl div { display: flex; flex-direction: column-reverse; }
+  .story dt { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary); }
+  .story dd { font-family: var(--font-hand); font-size: 26px; line-height: 1.5; }
+  .story .links { display: flex; gap: 24px; font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--color-accent); }
+  .browser { overflow: visible; border-radius: 18px; }
+  .browser .bar { display: flex; align-items: center; gap: 6px; padding: 10px 16px; font-family: var(--font-mono); font-size: 12px; color: var(--color-text-secondary); }
+  .browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #f43f5e; }
+  .browser .bar i:nth-child(2) { background: #f59e0b; }
+  .browser .bar i:nth-child(3) { background: #22c55e; }
+  .browser .bar span { margin-left: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .visuals { min-width: 0; }
+  .diagram { display: block; }
+  .diagram img { display: block; width: 100%; max-height: 132px; object-fit: contain; }
+  /* A tighter card, so the diagram fits without shrinking the whole slide. */
+  .story:has(.diagram) { gap: 9px; padding-block: 14px; font-size: 14px; line-height: 1.55; }
+  .story:has(.diagram) dd { font-size: 22px; }
+  .screen { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0 0 18px 18px; background: var(--color-bg-secondary); }
+  .screen { display: block; position: relative; }
+  .screen img { width: 100%; height: 100%; object-fit: cover; }
+  .screen .badge { position: absolute; right: 14px; bottom: 14px; padding: 4px 14px; background: #fde68a; color: #17151a; box-shadow: 0 6px 16px #0004; font-family: var(--font-hand); font-size: 15px; rotate: -3deg; }
+
+  .orgs { display: grid; gap: 30px; }
+  .orgs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+  .orgs li { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .orgs .logo { display: grid; place-items: center; border-radius: 50%; background: #fff; color: #17151a; border: 2px solid #17151a; font-family: var(--font-hand); }
+  .orgs strong { font-weight: 600; line-height: 1.35; text-wrap: balance; }
+  .orgs .who { color: var(--color-text-secondary); line-height: 1.4; }
+  .orgs .when { margin-top: auto; font-family: var(--font-mono); }
+  .leading { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .orgs .leading li { min-height: 300px; padding: 26px 20px 20px; background: var(--note); color: #17151a; border: 0; border-radius: 6px; rotate: -1.2deg; }
+  .orgs .leading li:nth-child(even) { rotate: 1.2deg; }
+  .leading .logo { width: 54px; height: 54px; font-size: 17px; }
+  .leading strong { font-size: 18px; }
+  .orgs .leading .who { font-size: 14px; color: #3f3c37; }
+  .leading .when { font-size: 12px; padding: 2px 10px; border: 1.5px solid #17151a; border-radius: 999px; }
+  .stubs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .bye { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .bye svg { margin-bottom: 8px; }
+  .bye h2 { font-size: 76px; line-height: 1.5; }
+  .bye h2 span { background: linear-gradient(transparent 52%, #fde047a6 52% 86%, transparent 86%); padding-inline: 12px; }
+  .bye > p { font-family: var(--font-hand); font-size: 24px; color: var(--color-text-secondary); margin-bottom: 44px; }
+  .bye ul { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .bye li { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 8px 22px; background: var(--note); border: 0; border-radius: 4px; rotate: -2deg; }
+  .bye li:nth-child(even) { rotate: 2deg; }
+  .bye li img { width: 34px; height: 34px; }
+  .bye li strong { font-family: var(--font-hand); font-weight: 400; font-size: 21px; }
+  .bye li a { font-size: 14px; white-space: nowrap; }
+</style>

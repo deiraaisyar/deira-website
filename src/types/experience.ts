@@ -7,6 +7,8 @@ export interface Experience {
   when: number;
   /** One result worth seeing without unfolding the row. */
   highlight?: string;
+  /** The CV bullet points, listed on the work experience slide. */
+  points?: string[];
 }
 export interface Achievement {
   photo?: string;

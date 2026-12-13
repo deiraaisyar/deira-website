@@ -14,7 +14,7 @@ const { items } = Astro.props;
         {item.highlight && <p class="highlight"><span>{item.highlight}</span></p>}
         <details>
           <summary>read more</summary>
-          <p>{item.desc}</p>
+          {item.points ? <ul>{item.points.map(point => <li>{point}</li>)}</ul> : <p>{item.desc}</p>}
         </details>
       </article>
     </li>
@@ -41,6 +41,7 @@ const { items } = Astro.props;
   summary::-webkit-details-marker { display: none; }
   summary::after { content: ' ↓'; }
   details[open] summary::after { content: ' ↑'; }
-  details p { margin-top: .4rem; }
+  details p, details ul { margin-top: .4rem; }
+  details ul { padding-left: 1.1rem; list-style: disc; }
   @media (max-width: 500px) { ol { padding-left: 1.5rem; } ol::before { left: .3rem; } li::before { left: -1.65rem; width: .8rem; height: .8rem; } }
 </style>

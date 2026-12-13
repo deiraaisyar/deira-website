@@ -14,6 +14,8 @@ export interface Project {
   thumb?: string;
   variant: 'kenal' | 'umkm' | 'waste' | 'thumbnail' | 'image' | 'generic';
   featured: boolean;
+  /** Methodology diagram, shown in the project details and on the deck slide. */
+  architecture?: string;
   /** Silent screen recordings: a short loop for the card and a longer one for the details. */
   video?: { preview: string; full: string };
   challenge?: string;

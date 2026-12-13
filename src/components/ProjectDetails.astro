@@ -18,6 +18,14 @@ const { project } = Astro.props;
         : <ProjectShowcase variant={project.variant} title={project.title} thumb={project.thumb} />}
     </div>
     {project.challenge ? <div class="case-story"><div><p class="eyebrow">The challenge</p><h3>{project.headline || 'Understanding the problem.'}</h3><p>{project.challenge}</p></div><div><p class="eyebrow">My approach</p><h3>From exploration to implementation.</h3><p>{project.description}</p></div></div> : <div class="case-overview"><p class="eyebrow">Project overview</p><p>{project.description}</p></div>}
+    {project.architecture && (
+      <figure class="architecture">
+        <figcaption class="eyebrow">Architecture</figcaption>
+        <!-- The diagram is dense, so it opens full size in a new tab. -->
+        <a href={project.architecture} target="_blank" rel="noopener noreferrer"><img src={project.architecture} alt={`${project.title} architecture diagram`} loading="lazy" /></a>
+        <p>Click the diagram to view it full size.</p>
+      </figure>
+    )}
     {project.results && <div class="result-grid">{project.results.map(result => <div><strong>{result.value}</strong><span>{result.label}</span></div>)}</div>}
     {project.note && <p class="result-note">{project.note}</p>}
     
@@ -40,6 +48,10 @@ const { project } = Astro.props;
   .case-cover :global(.project-visual) { aspect-ratio: 16 / 9; min-height: 0; }
   .case-demo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius); }
   .case-cover video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--color-border); border-radius: .75rem; background: var(--color-bg-secondary); }
+  .architecture { margin: 0; padding-bottom: 2rem; }
+  .architecture a { display: block; padding: .5rem; border: 1px solid var(--color-border); border-radius: .75rem; background: #fff; }
+  .architecture img { display: block; width: 100%; height: auto; }
+  .architecture p { margin-top: .5rem; font-family: var(--font-mono); font-size: .6875rem; color: var(--color-text-secondary); }
   .case-story { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; padding-block: 2.5rem; }
   .case-story h3 { font-size: 1.2rem; }
   .case-story p:not(.eyebrow), .case-overview > p:last-child { color: var(--color-text-secondary); margin-top: .75rem; font-size: .9375rem; }

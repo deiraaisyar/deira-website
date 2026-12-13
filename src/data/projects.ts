@@ -4,11 +4,12 @@ import type { Project } from '../types/project';
 export const projects: Project[] = [
   {
     "id": "kenal",
+    "architecture": "/assets/architecture/kenal-e.jpg",
     "title": "Kenal-E: E-Waste Sorting Assistant",
     "shortTitle": "Kenal-E.",
     "date": "Sep–Oct 2026",
     "category": "Computer Vision / Unsupervised Learning",
-    "description": "Extracted visual features with ViT-Base and DINOv3, then built hierarchical clustering with UMAP, HDBSCAN, and Farthest Point Sampling.",
+    "description": "Built an unsupervised hierarchical clustering pipeline for 3,961 e-waste images using ViT-Base and DINOv3 encoders with UMAP, HDBSCAN, and Farthest Point Sampling, discovering 27 categories and 88 condition subclusters (bootstrap ARI 0.84, p\u00a0<\u00a00.05).",
     "summary": "An e-waste sorting assistant that discovers patterns across thousands of electronic waste images.",
     "tools": [],
     "methods": [
@@ -87,6 +88,7 @@ export const projects: Project[] = [
   },
   {
     "id": "waste",
+    "architecture": "/assets/architecture/waste-classification.jpg",
     "title": "Waste Image Classification",
     "thumb": "/assets/demo/waste.jpg",
     "video": {
@@ -96,7 +98,7 @@ export const projects: Project[] = [
     "shortTitle": "Waste Classification.",
     "date": "Jul 2026",
     "category": "Computer Vision / Image Classification",
-    "description": "Fine-tuned SigLIP 2 SO400M/14 with attention pooling, a two-stage hierarchical head, focal loss, and test-time augmentation.",
+    "description": "Fine-tuned SigLIP 2 SO400M/14 with attention pooling and a two-stage hierarchical head to classify 26,527 waste images into Recyclable, Electronic, and Organic, achieving 99.29% validation macro-F1 with focal loss and test-time augmentation.",
     "summary": "Classifying waste images into Recyclable, Electronic, and Organic categories.",
     "tools": [],
     "methods": [

@@ -7,7 +7,8 @@
     "dev": "astro dev --host 127.0.0.1 --port 4321",
     "build": "astro check && astro build",
     "preview": "astro preview --host 127.0.0.1 --port 4321",
-    "check": "astro check"
+    "check": "astro check",
+    "ppt": "node ppt/make.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.0",
@@ -16,6 +17,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "playwright-core": "^1.66.0",
+    "pptxgenjs": "^4.0.1",
     "typescript": "^5.9.0"
   },
   "engines": {
